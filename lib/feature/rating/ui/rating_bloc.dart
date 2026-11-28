@@ -20,9 +20,9 @@ class RatingBloc extends Bloc<RatingEvent, RatingState> {
   );
 
   RatingBloc({required DependencyScope scope, required RatingRouter router})
-    : _scope = scope,
-      _router = router,
-      super(const RatingState()) {
+      : _scope = scope,
+        _router = router,
+        super(const RatingState()) {
     on<RatingEventPageOpened>(_onPageOpened);
     on<RatingEventRangeChanged>(_onRangeChanged);
     on<RatingEventGameSelected>(_onGameSelected);
@@ -30,8 +30,11 @@ class RatingBloc extends Bloc<RatingEvent, RatingState> {
     on<RatingEventDownloadStats>(_onStatsDownload);
   }
 
-  Future<dynamic> _onStatsDownload(RatingEventDownloadStats event, Emitter emit) =>
-      _scope.clubRepository.downloadStats(clubId: event.clubId, range: event.range);
+  Future<dynamic> _onStatsDownload(RatingEventDownloadStats event, Emitter emit) => _scope.clubRepository.downloadStats(
+        clubId: event.clubId,
+        range: event.range,
+        sharePositionOrigin: event.sharePositionOrigin,
+      );
 
   void _onGameSelected(RatingEventGameSelected event, Emitter emit) {
     final clubId = event.clubId;
@@ -47,7 +50,11 @@ class RatingBloc extends Bloc<RatingEvent, RatingState> {
   }
 
   Future<void> _onDownloadRatingClicked(RatingEventDownload event, Emitter emit) async {
-    await _downloadRatingInteractor.run(clubId: event.clubId, range: event.range);
+    await _downloadRatingInteractor.run(
+      clubId: event.clubId,
+      range: event.range,
+      sharePositionOrigin: event.sharePositionOrigin,
+    );
   }
 
   void _onRangeChanged(RatingEventRangeChanged event, Emitter emit) {
