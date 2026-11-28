@@ -30,11 +30,13 @@ abstract class ClubRepository {
   Future downloadRating({
     required int clubId,
     required DateTimeRange range,
+    Rect? sharePositionOrigin,
   });
 
   Future downloadStats({
     required int clubId,
     required DateTimeRange range,
+    Rect? sharePositionOrigin,
   });
 
   Future<ClubModel> getClub({required int id});

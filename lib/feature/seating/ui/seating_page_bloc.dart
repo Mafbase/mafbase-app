@@ -45,8 +45,8 @@ class SeatingPageBloc extends Bloc<SeatingPageEvent, SeatingPageState>
   final SeatingPageRouter router;
 
   SeatingPageBloc({required DependencyScope scope, required this.router})
-    : _scope = scope,
-      super(const SeatingPageState()) {
+      : _scope = scope,
+        super(const SeatingPageState()) {
     on<SeatingPageEventPageOpened>(_onPageOpened);
     on<SeatingPageEventDeletePair>(_onDeletePair);
     on<SeatingPageEventAddPair>(_onAddPair);
@@ -61,13 +61,22 @@ class SeatingPageBloc extends Bloc<SeatingPageEvent, SeatingPageState>
   }
 
   Future<void> _downloadPlayersSeating(SeatingPageEventGetPlayersSeating event, Emitter emit) async =>
-      _scope.tournamentEditRepository.downloadPlayersSeating(tournamentId: tournamentId);
+      _scope.tournamentEditRepository.downloadPlayersSeating(
+        tournamentId: tournamentId,
+        sharePositionOrigin: event.sharePositionOrigin,
+      );
 
   Future<void> _downloadTablesSeating(SeatingPageEventGetTablesSeating event, Emitter emit) async =>
-      _scope.tournamentEditRepository.downloadTablesSeating(tournamentId: tournamentId);
+      _scope.tournamentEditRepository.downloadTablesSeating(
+        tournamentId: tournamentId,
+        sharePositionOrigin: event.sharePositionOrigin,
+      );
 
   Future<void> _downloadCrossStats(SeatingPageEventGetCrossStats event, Emitter emit) async =>
-      _scope.tournamentEditRepository.downloadCrossStats(tournamentId: tournamentId);
+      _scope.tournamentEditRepository.downloadCrossStats(
+        tournamentId: tournamentId,
+        sharePositionOrigin: event.sharePositionOrigin,
+      );
 
   Future<void> _autoFsmSeating(SeatingPageEventAutoFsmSeating event, Emitter emit) async {
     emit(state.copyWith(isLoading: true));

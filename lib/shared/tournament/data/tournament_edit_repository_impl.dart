@@ -1,4 +1,5 @@
 import 'dart:typed_data';
+import 'dart:ui' show Rect;
 
 import 'package:collection/collection.dart';
 import 'package:seating_generator_web/core/network/base_repository.dart';
@@ -167,7 +168,7 @@ class TournamentEditRepositoryImpl extends BaseRepository implements TournamentE
       ).execute(client);
 
   @override
-  Future<void> downloadPlayersSeating({required int tournamentId}) async {
+  Future<void> downloadPlayersSeating({required int tournamentId, Rect? sharePositionOrigin}) async {
     final response = await client.get<Uint8List>(
       '/api/tournament/$tournamentId/playersSeating',
     );
@@ -177,11 +178,12 @@ class TournamentEditRepositoryImpl extends BaseRepository implements TournamentE
     return downloadFile(
       bytes: bytes,
       fileName: 'players-seating.txt',
+      sharePositionOrigin: sharePositionOrigin,
     );
   }
 
   @override
-  Future<void> downloadCrossStats({required int tournamentId}) async {
+  Future<void> downloadCrossStats({required int tournamentId, Rect? sharePositionOrigin}) async {
     final response = await client.get<Uint8List>(
       '/api/tournament/$tournamentId/crossStats',
     );
@@ -191,11 +193,12 @@ class TournamentEditRepositoryImpl extends BaseRepository implements TournamentE
     return downloadFile(
       bytes: bytes,
       fileName: 'cross-stats.txt',
+      sharePositionOrigin: sharePositionOrigin,
     );
   }
 
   @override
-  Future<void> downloadTablesSeating({required int tournamentId}) async {
+  Future<void> downloadTablesSeating({required int tournamentId, Rect? sharePositionOrigin}) async {
     final response = await client.get<Uint8List>(
       '/api/tournament/$tournamentId/tablesSeating',
     );
@@ -205,6 +208,7 @@ class TournamentEditRepositoryImpl extends BaseRepository implements TournamentE
     return downloadFile(
       bytes: bytes,
       fileName: 'tables-seating.txt',
+      sharePositionOrigin: sharePositionOrigin,
     );
   }
 

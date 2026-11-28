@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui' show Rect;
 
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:seating_generator_web/shared/player/domain/models/player_model.dart';
@@ -29,9 +30,9 @@ abstract class SeatingPageEvent with _$SeatingPageEvent {
 
   const factory SeatingPageEvent.createSwissGame({required int game}) = SeatingPageEventCreateSwissGame;
 
-  const factory SeatingPageEvent.getPlayersSeating() = SeatingPageEventGetPlayersSeating;
+  const factory SeatingPageEvent.getPlayersSeating({Rect? sharePositionOrigin}) = SeatingPageEventGetPlayersSeating;
 
-  const factory SeatingPageEvent.getTablesSeating() = SeatingPageEventGetTablesSeating;
+  const factory SeatingPageEvent.getTablesSeating({Rect? sharePositionOrigin}) = SeatingPageEventGetTablesSeating;
 
-  const factory SeatingPageEvent.getCrossStats() = SeatingPageEventGetCrossStats;
+  const factory SeatingPageEvent.getCrossStats({Rect? sharePositionOrigin}) = SeatingPageEventGetCrossStats;
 }

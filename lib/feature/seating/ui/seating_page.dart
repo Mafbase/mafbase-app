@@ -18,6 +18,7 @@ import 'package:seating_generator_web/feature/seating/ui/widgets/seating_list.da
 import 'package:seating_generator_web/feature/seating/ui/widgets/separations_section.dart';
 import 'package:seating_generator_web/feature/tournament/ui/tournament_page_bloc.dart';
 import 'package:seating_generator_web/feature/tournament/ui/tournament_page_event.dart';
+import 'package:seating_generator_web/utils/downloader/share_position_origin.dart';
 import 'package:seating_generator_web/feature/tournament/ui/tournament_page_state.dart';
 import 'package:seating_generator_web/utils.dart';
 import 'package:seating_generator_web/feature/tournament/ui/widgets/tournament_menu_action.dart';
@@ -165,25 +166,28 @@ class _SeatingPageState extends CustomState<SeatingPage>
 
   Widget _buildDownloadMenu() {
     final locale = context.locale;
-    return PopupMenuButton<int>(
-      icon: const Icon(Icons.download),
-      tooltip: '',
-      onSelected: (value) {
-        final bloc = context.read<SeatingPageBloc>();
-        switch (value) {
-          case 0:
-            bloc.add(const SeatingPageEvent.getPlayersSeating());
-          case 1:
-            bloc.add(const SeatingPageEvent.getTablesSeating());
-          case 2:
-            bloc.add(const SeatingPageEvent.getCrossStats());
-        }
-      },
-      itemBuilder: (_) => [
-        PopupMenuItem(value: 0, child: Text(locale.seatingByPlayers)),
-        PopupMenuItem(value: 1, child: Text(locale.seatingByTables)),
-        PopupMenuItem(value: 2, child: Text(locale.seatingCrossStats)),
-      ],
+    return Builder(
+      builder: (buttonContext) => PopupMenuButton<int>(
+        icon: const Icon(Icons.download),
+        tooltip: '',
+        onSelected: (value) {
+          final bloc = context.read<SeatingPageBloc>();
+          final origin = sharePositionOriginOf(buttonContext);
+          switch (value) {
+            case 0:
+              bloc.add(SeatingPageEvent.getPlayersSeating(sharePositionOrigin: origin));
+            case 1:
+              bloc.add(SeatingPageEvent.getTablesSeating(sharePositionOrigin: origin));
+            case 2:
+              bloc.add(SeatingPageEvent.getCrossStats(sharePositionOrigin: origin));
+          }
+        },
+        itemBuilder: (_) => [
+          PopupMenuItem(value: 0, child: Text(locale.seatingByPlayers)),
+          PopupMenuItem(value: 1, child: Text(locale.seatingByTables)),
+          PopupMenuItem(value: 2, child: Text(locale.seatingCrossStats)),
+        ],
+      ),
     );
   }
 

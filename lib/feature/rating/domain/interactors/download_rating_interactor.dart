@@ -7,11 +7,12 @@ class DownloadRatingInteractor extends BaseInteractor {
 
   DownloadRatingInteractor(this._clubRepository);
 
-  Future run({required int clubId, required DateTimeRange range}) {
+  Future run({required int clubId, required DateTimeRange range, Rect? sharePositionOrigin}) {
     return wrap(
       () => _clubRepository.downloadRating(
         clubId: clubId,
         range: range,
+        sharePositionOrigin: sharePositionOrigin,
       ),
     );
   }

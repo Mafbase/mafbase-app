@@ -1,3 +1,5 @@
+import 'dart:ui' show Rect;
+
 import 'package:seating_generator_web/shared/tournament/domain/models/ci_scheme_model.dart';
 import 'package:seating_generator_web/shared/game/domain/models/game_result_model.dart';
 import 'package:seating_generator_web/shared/player/domain/models/player_model.dart';
@@ -61,11 +63,11 @@ abstract class TournamentEditRepository {
     required String gomafiaUrl,
   });
 
-  Future<void> downloadPlayersSeating({required int tournamentId});
+  Future<void> downloadPlayersSeating({required int tournamentId, Rect? sharePositionOrigin});
 
-  Future<void> downloadTablesSeating({required int tournamentId});
+  Future<void> downloadTablesSeating({required int tournamentId, Rect? sharePositionOrigin});
 
-  Future<void> downloadCrossStats({required int tournamentId});
+  Future<void> downloadCrossStats({required int tournamentId, Rect? sharePositionOrigin});
 
   Future<void> substitutePlayer({
     required int tournamentId,

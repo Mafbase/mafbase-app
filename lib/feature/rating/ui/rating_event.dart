@@ -11,11 +11,13 @@ sealed class RatingEvent with _$RatingEvent {
   const factory RatingEvent.downloadRating({
     required DateTimeRange range,
     required int clubId,
+    Rect? sharePositionOrigin,
   }) = RatingEventDownload;
 
   const factory RatingEvent.downloadStats({
     required DateTimeRange range,
     required int clubId,
+    Rect? sharePositionOrigin,
   }) = RatingEventDownloadStats;
 
   const factory RatingEvent.gameSelected({

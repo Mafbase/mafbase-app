@@ -15,6 +15,7 @@ import 'package:seating_generator_web/feature/rating/ui/rating_state.dart';
 import 'package:seating_generator_web/feature/rating/ui/widgets/game_filter_dialog.dart';
 import 'package:seating_generator_web/feature/rating/ui/widgets/rating_table.dart';
 import 'package:seating_generator_web/utils.dart';
+import 'package:seating_generator_web/utils/downloader/share_position_origin.dart';
 import 'package:seating_generator_web/feature/tournament/ui/widgets/tournament_menu_action.dart';
 import 'package:seating_generator_web/utils/widget_extensions.dart';
 
@@ -362,20 +363,34 @@ class _RatingPageState extends CustomState<_RatingPageContent> {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        IconButton(
-          onPressed: () {
-            context.read<RatingBloc>().add(
-                  RatingEvent.downloadRating(range: range, clubId: widget.clubId!),
-                );
-          },
-          icon: const Icon(Icons.download),
+        Builder(
+          builder: (buttonContext) => IconButton(
+            onPressed: () {
+              context.read<RatingBloc>().add(
+                    RatingEvent.downloadRating(
+                      range: range,
+                      clubId: widget.clubId!,
+                      sharePositionOrigin: sharePositionOriginOf(buttonContext),
+                    ),
+                  );
+            },
+            icon: const Icon(Icons.download),
+          ),
         ),
         const SizedBox(width: 4),
-        IconButton(
-          onPressed: () {
-            context.read<RatingBloc>().add(RatingEvent.downloadStats(range: range, clubId: widget.clubId!));
-          },
-          icon: const Icon(Icons.stacked_bar_chart),
+        Builder(
+          builder: (buttonContext) => IconButton(
+            onPressed: () {
+              context.read<RatingBloc>().add(
+                    RatingEvent.downloadStats(
+                      range: range,
+                      clubId: widget.clubId!,
+                      sharePositionOrigin: sharePositionOriginOf(buttonContext),
+                    ),
+                  );
+            },
+            icon: const Icon(Icons.stacked_bar_chart),
+          ),
         ),
       ],
     );

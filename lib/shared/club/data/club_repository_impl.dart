@@ -75,6 +75,7 @@ class ClubRepositoryImpl extends BaseRepository implements ClubRepository {
   Future downloadRating({
     required int clubId,
     required DateTimeRange range,
+    Rect? sharePositionOrigin,
   }) async {
     final response = await client.get<Uint8List>(
       '/api/club/$clubId/rating/download?date-start=${dateFormatForRequests.format(range.start)}&date-end=${dateFormatForRequests.format(range.end)}',
@@ -83,6 +84,7 @@ class ClubRepositoryImpl extends BaseRepository implements ClubRepository {
     await downloadFile(
       bytes: response.data ?? Uint8List(0),
       fileName: 'rating.xlsx',
+      sharePositionOrigin: sharePositionOrigin,
     );
   }
 
@@ -90,6 +92,7 @@ class ClubRepositoryImpl extends BaseRepository implements ClubRepository {
   Future downloadStats({
     required int clubId,
     required DateTimeRange range,
+    Rect? sharePositionOrigin,
   }) async {
     final response = await client.get<Uint8List>(
       '/api/club/$clubId/rating/download-stats?date-start=${dateFormatForRequests.format(range.start)}&date-end=${dateFormatForRequests.format(range.end)}',
@@ -98,6 +101,7 @@ class ClubRepositoryImpl extends BaseRepository implements ClubRepository {
     await downloadFile(
       bytes: response.data ?? Uint8List(0),
       fileName: 'stats.xlsx',
+      sharePositionOrigin: sharePositionOrigin,
     );
   }
 
