@@ -507,6 +507,16 @@ const ChangeSeatingContent$json = {
       '10': 'obsScenes',
       '17': true
     },
+    {'1': 'fouls', '3': 9, '4': 1, '5': 5, '9': 8, '10': 'fouls', '17': true},
+    {
+      '1': 'technicalFoul',
+      '3': 10,
+      '4': 1,
+      '5': 8,
+      '9': 9,
+      '10': 'technicalFoul',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_player'},
@@ -517,6 +527,8 @@ const ChangeSeatingContent$json = {
     {'1': '_broadcastPhase'},
     {'1': '_soundEnabled'},
     {'1': '_obsScenes'},
+    {'1': '_fouls'},
+    {'1': '_technicalFoul'},
   ],
 };
 
@@ -529,9 +541,11 @@ final $typed_data.Uint8List changeSeatingContentDescriptor = $convert.base64Deco
     'bWWIAQESRgoOYnJvYWRjYXN0UGhhc2UYBiABKA4yGS5nZW5lcmF0ZWQuQnJvYWRjYXN0UGhhc2'
     'VIBVIOYnJvYWRjYXN0UGhhc2WIAQESJwoMc291bmRFbmFibGVkGAcgASgISAZSDHNvdW5kRW5h'
     'YmxlZIgBARI9CglvYnNTY2VuZXMYCCABKAsyGi5nZW5lcmF0ZWQuT2JzU2NlbmVNYXBwaW5nSA'
-    'dSCW9ic1NjZW5lc4gBAUIJCgdfcGxheWVyQgsKCV9pbWFnZVVybEIHCgVfcm9sZUIJCgdfc3Rh'
-    'dHVzQg8KDV9zZWxlY3RlZEdhbWVCEQoPX2Jyb2FkY2FzdFBoYXNlQg8KDV9zb3VuZEVuYWJsZW'
-    'RCDAoKX29ic1NjZW5lcw==');
+    'dSCW9ic1NjZW5lc4gBARIZCgVmb3VscxgJIAEoBUgIUgVmb3Vsc4gBARIpCg10ZWNobmljYWxG'
+    'b3VsGAogASgISAlSDXRlY2huaWNhbEZvdWyIAQFCCQoHX3BsYXllckILCglfaW1hZ2VVcmxCBw'
+    'oFX3JvbGVCCQoHX3N0YXR1c0IPCg1fc2VsZWN0ZWRHYW1lQhEKD19icm9hZGNhc3RQaGFzZUIP'
+    'Cg1fc291bmRFbmFibGVkQgwKCl9vYnNTY2VuZXNCCAoGX2ZvdWxzQhAKDl90ZWNobmljYWxGb3'
+    'Vs');
 
 @$core.Deprecated('Use clubDescriptor instead')
 const Club$json = {
@@ -1125,6 +1139,8 @@ const SeatingContent$json = {
       '6': '.generated.ObsState',
       '10': 'obs'
     },
+    {'1': 'fouls', '3': 11, '4': 3, '5': 5, '10': 'fouls'},
+    {'1': 'technicalFouls', '3': 12, '4': 3, '5': 8, '10': 'technicalFouls'},
   ],
 };
 
@@ -1137,7 +1153,8 @@ final $typed_data.Uint8List seatingContentDescriptor = $convert.base64Decode(
     'aGFzZRgHIAEoDjIZLmdlbmVyYXRlZC5Ccm9hZGNhc3RQaGFzZVIOYnJvYWRjYXN0UGhhc2USIg'
     'oMc291bmRFbmFibGVkGAggASgIUgxzb3VuZEVuYWJsZWQSOAoJb2JzU2NlbmVzGAkgASgLMhou'
     'Z2VuZXJhdGVkLk9ic1NjZW5lTWFwcGluZ1IJb2JzU2NlbmVzEiUKA29icxgKIAEoCzITLmdlbm'
-    'VyYXRlZC5PYnNTdGF0ZVIDb2Jz');
+    'VyYXRlZC5PYnNTdGF0ZVIDb2JzEhQKBWZvdWxzGAsgAygFUgVmb3VscxImCg50ZWNobmljYWxG'
+    'b3VscxgMIAMoCFIOdGVjaG5pY2FsRm91bHM=');
 
 @$core.Deprecated('Use loginByTokenEventDescriptor instead')
 const LoginByTokenEvent$json = {
@@ -3341,6 +3358,8 @@ const ClubSeatingContent$json = {
       '6': '.generated.ObsState',
       '10': 'obs'
     },
+    {'1': 'fouls', '3': 9, '4': 3, '5': 5, '10': 'fouls'},
+    {'1': 'technicalFouls', '3': 10, '4': 3, '5': 8, '10': 'technicalFouls'},
   ],
 };
 
@@ -3352,7 +3371,8 @@ final $typed_data.Uint8List clubSeatingContentDescriptor = $convert.base64Decode
     '9hZGNhc3RQaGFzZRgFIAEoDjIZLmdlbmVyYXRlZC5Ccm9hZGNhc3RQaGFzZVIOYnJvYWRjYXN0'
     'UGhhc2USIgoMc291bmRFbmFibGVkGAYgASgIUgxzb3VuZEVuYWJsZWQSOAoJb2JzU2NlbmVzGA'
     'cgASgLMhouZ2VuZXJhdGVkLk9ic1NjZW5lTWFwcGluZ1IJb2JzU2NlbmVzEiUKA29icxgIIAEo'
-    'CzITLmdlbmVyYXRlZC5PYnNTdGF0ZVIDb2Jz');
+    'CzITLmdlbmVyYXRlZC5PYnNTdGF0ZVIDb2JzEhQKBWZvdWxzGAkgAygFUgVmb3VscxImCg50ZW'
+    'NobmljYWxGb3VscxgKIAMoCFIOdGVjaG5pY2FsRm91bHM=');
 
 @$core.Deprecated('Use changeClubSeatingContentDescriptor instead')
 const ChangeClubSeatingContent$json = {
@@ -3417,6 +3437,16 @@ const ChangeClubSeatingContent$json = {
       '10': 'obsScenes',
       '17': true
     },
+    {'1': 'fouls', '3': 8, '4': 1, '5': 5, '9': 7, '10': 'fouls', '17': true},
+    {
+      '1': 'technicalFoul',
+      '3': 9,
+      '4': 1,
+      '5': 8,
+      '9': 8,
+      '10': 'technicalFoul',
+      '17': true
+    },
   ],
   '8': [
     {'1': '_player'},
@@ -3426,6 +3456,8 @@ const ChangeClubSeatingContent$json = {
     {'1': '_broadcastPhase'},
     {'1': '_soundEnabled'},
     {'1': '_obsScenes'},
+    {'1': '_fouls'},
+    {'1': '_technicalFoul'},
   ],
 };
 
@@ -3437,9 +3469,11 @@ final $typed_data.Uint8List changeClubSeatingContentDescriptor = $convert.base64
     'xheWVyU3RhdHVzSANSBnN0YXR1c4gBARJGCg5icm9hZGNhc3RQaGFzZRgFIAEoDjIZLmdlbmVy'
     'YXRlZC5Ccm9hZGNhc3RQaGFzZUgEUg5icm9hZGNhc3RQaGFzZYgBARInCgxzb3VuZEVuYWJsZW'
     'QYBiABKAhIBVIMc291bmRFbmFibGVkiAEBEj0KCW9ic1NjZW5lcxgHIAEoCzIaLmdlbmVyYXRl'
-    'ZC5PYnNTY2VuZU1hcHBpbmdIBlIJb2JzU2NlbmVziAEBQgkKB19wbGF5ZXJCCwoJX3BsYXllck'
-    'lkQgcKBV9yb2xlQgkKB19zdGF0dXNCEQoPX2Jyb2FkY2FzdFBoYXNlQg8KDV9zb3VuZEVuYWJs'
-    'ZWRCDAoKX29ic1NjZW5lcw==');
+    'ZC5PYnNTY2VuZU1hcHBpbmdIBlIJb2JzU2NlbmVziAEBEhkKBWZvdWxzGAggASgFSAdSBWZvdW'
+    'xziAEBEikKDXRlY2huaWNhbEZvdWwYCSABKAhICFINdGVjaG5pY2FsRm91bIgBAUIJCgdfcGxh'
+    'eWVyQgsKCV9wbGF5ZXJJZEIHCgVfcm9sZUIJCgdfc3RhdHVzQhEKD19icm9hZGNhc3RQaGFzZU'
+    'IPCg1fc291bmRFbmFibGVkQgwKCl9vYnNTY2VuZXNCCAoGX2ZvdWxzQhAKDl90ZWNobmljYWxG'
+    'b3Vs');
 
 @$core.Deprecated('Use clubTranslationKeyEventOutDescriptor instead')
 const ClubTranslationKeyEventOut$json = {

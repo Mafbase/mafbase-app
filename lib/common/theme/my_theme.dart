@@ -45,6 +45,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
     required this.changedPlayerColor,
     required this.dragTargetHoverColor,
     required this.avatarUploadOverlayColor,
+    required this.foulColor,
+    required this.technicalFoulColor,
   });
 
   final Color background1;
@@ -90,6 +92,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
   final Color changedPlayerColor;
   final Color dragTargetHoverColor;
   final Color avatarUploadOverlayColor;
+  final Color foulColor;
+  final Color technicalFoulColor;
 
   static MyTheme of(BuildContext context) => Theme.of(context).extension<MyTheme>()!;
 
@@ -165,6 +169,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
       changedPlayerColor: const Color(0x26C8B75E),
       dragTargetHoverColor: const Color(0x1A4E6B9B),
       avatarUploadOverlayColor: const Color(0x991A2D42),
+      foulColor: const Color(0xFFF5C443),
+      technicalFoulColor: const Color(0xFF81332C),
     );
   }
 
@@ -232,6 +238,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
       changedPlayerColor: const Color(0x33C8B75E),
       dragTargetHoverColor: const Color(0x264A7A9B),
       avatarUploadOverlayColor: const Color(0xB30A1620),
+      foulColor: const Color(0xFFF5C443),
+      technicalFoulColor: const Color(0xFF81332C),
     );
   }
 
@@ -280,6 +288,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
     Color? changedPlayerColor,
     Color? dragTargetHoverColor,
     Color? avatarUploadOverlayColor,
+    Color? foulColor,
+    Color? technicalFoulColor,
   }) =>
       MyTheme(
         background1: background1 ?? this.background1,
@@ -325,6 +335,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
         changedPlayerColor: changedPlayerColor ?? this.changedPlayerColor,
         dragTargetHoverColor: dragTargetHoverColor ?? this.dragTargetHoverColor,
         avatarUploadOverlayColor: avatarUploadOverlayColor ?? this.avatarUploadOverlayColor,
+        foulColor: foulColor ?? this.foulColor,
+        technicalFoulColor: technicalFoulColor ?? this.technicalFoulColor,
       );
 
   @override
@@ -374,6 +386,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
       changedPlayerColor: Color.lerp(changedPlayerColor, other.changedPlayerColor, t)!,
       dragTargetHoverColor: Color.lerp(dragTargetHoverColor, other.dragTargetHoverColor, t)!,
       avatarUploadOverlayColor: Color.lerp(avatarUploadOverlayColor, other.avatarUploadOverlayColor, t)!,
+      foulColor: Color.lerp(foulColor, other.foulColor, t)!,
+      technicalFoulColor: Color.lerp(technicalFoulColor, other.technicalFoulColor, t)!,
     );
   }
 }

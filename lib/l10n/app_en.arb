@@ -990,6 +990,23 @@
   "@translationControlTitle": {},
   "translationControlEmpty": "Waiting for data...",
   "@translationControlEmpty": {},
+  "translationControlFouls": "Fouls",
+  "@translationControlFouls": {},
+  "translationControlFoulSet": "{count, plural, one{{count} foul} other{{count} fouls}}",
+  "@translationControlFoulSet": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "translationControlFoulRemove": "Remove foul",
+  "@translationControlFoulRemove": {},
+  "translationControlTechnicalFoul": "Technical foul",
+  "@translationControlTechnicalFoul": {},
+  "translationControlTechnicalFoulShort": "T",
+  "@translationControlTechnicalFoulShort": {},
   "translationControlGame": "Game {game} / {total}",
   "@translationControlGame": {
     "placeholders": {

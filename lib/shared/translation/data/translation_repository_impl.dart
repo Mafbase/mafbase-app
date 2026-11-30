@@ -48,6 +48,38 @@ class TranslationRepositoryImpl extends BaseRepository implements TranslationRep
   }
 
   @override
+  Future changeFouls({
+    required int playerIndex,
+    required int fouls,
+    required int table,
+    required int tournamentId,
+    required String key,
+  }) {
+    return ChangeSeatingContentRequest(
+      tournamentId: tournamentId,
+      table: table,
+      key: key,
+      content: ChangeSeatingContent(player: playerIndex, fouls: fouls),
+    ).execute(client);
+  }
+
+  @override
+  Future changeTechnicalFoul({
+    required int playerIndex,
+    required bool technicalFoul,
+    required int table,
+    required int tournamentId,
+    required String key,
+  }) {
+    return ChangeSeatingContentRequest(
+      tournamentId: tournamentId,
+      table: table,
+      key: key,
+      content: ChangeSeatingContent(player: playerIndex, technicalFoul: technicalFoul),
+    ).execute(client);
+  }
+
+  @override
   Future selectGame({
     required int gameIndex,
     required int table,

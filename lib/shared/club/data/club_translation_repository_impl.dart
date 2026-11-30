@@ -40,6 +40,38 @@ class ClubTranslationRepositoryImpl extends BaseRepository implements ClubTransl
   }
 
   @override
+  Future<void> changeFouls({
+    required int playerIndex,
+    required int fouls,
+    required int clubId,
+    required int table,
+    required String key,
+  }) {
+    return ChangeClubSeatingContentRequest(
+      clubId: clubId,
+      table: table,
+      key: key,
+      content: ChangeClubSeatingContent(player: playerIndex, fouls: fouls),
+    ).execute(client);
+  }
+
+  @override
+  Future<void> changeTechnicalFoul({
+    required int playerIndex,
+    required bool technicalFoul,
+    required int clubId,
+    required int table,
+    required String key,
+  }) {
+    return ChangeClubSeatingContentRequest(
+      clubId: clubId,
+      table: table,
+      key: key,
+      content: ChangeClubSeatingContent(player: playerIndex, technicalFoul: technicalFoul),
+    ).execute(client);
+  }
+
+  @override
   Future<void> changeBroadcastPhase({
     required BroadcastPhase phase,
     required int clubId,
