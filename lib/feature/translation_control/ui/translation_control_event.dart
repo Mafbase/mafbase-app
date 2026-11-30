@@ -15,6 +15,17 @@ abstract class TranslationControlEvent with _$TranslationControlEvent {
     required PlayerStatus status,
   }) = TranslationControlEventChangeStatus;
 
+  /// [fouls] — новое число фолов игрока на месте [index], от 0 до 3.
+  const factory TranslationControlEvent.changeFouls({
+    required int index,
+    required int fouls,
+  }) = TranslationControlEventChangeFouls;
+
+  const factory TranslationControlEvent.changeTechnicalFoul({
+    required int index,
+    required bool technicalFoul,
+  }) = TranslationControlEventChangeTechnicalFoul;
+
   const factory TranslationControlEvent.selectGame({
     required int gameIndex,
   }) = TranslationControlEventSelectGame;

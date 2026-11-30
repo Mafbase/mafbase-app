@@ -1243,6 +1243,23 @@
   "@translationControlRoleSheriff": {},
   "translationControlRoleCitizen": "Мирный",
   "@translationControlRoleCitizen": {},
+  "translationControlFouls": "Фолы",
+  "@translationControlFouls": {},
+  "translationControlFoulSet": "{count, plural, one{{count} фол} few{{count} фола} many{{count} фолов} other{{count} фола}}",
+  "@translationControlFoulSet": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "2"
+      }
+    }
+  },
+  "translationControlFoulRemove": "Снять фол",
+  "@translationControlFoulRemove": {},
+  "translationControlTechnicalFoul": "Технический фол",
+  "@translationControlTechnicalFoul": {},
+  "translationControlTechnicalFoulShort": "Т",
+  "@translationControlTechnicalFoulShort": {},
   "translationControlPhaseLabel": "Фаза",
   "@translationControlPhaseLabel": {},
   "translationControlPhaseDay": "День",

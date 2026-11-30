@@ -20,6 +20,22 @@ abstract class TranslationRepository {
     required String key,
   });
 
+  Future changeFouls({
+    required int playerIndex,
+    required int fouls,
+    required int table,
+    required int tournamentId,
+    required String key,
+  });
+
+  Future changeTechnicalFoul({
+    required int playerIndex,
+    required bool technicalFoul,
+    required int table,
+    required int tournamentId,
+    required String key,
+  });
+
   Future selectGame({
     required int gameIndex,
     required int table,

@@ -3,6 +3,8 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:seating_generator_web/app/assets.dart';
 import 'package:seating_generator_web/common/theme/my_theme.dart';
+import 'package:seating_generator_web/feature/translation_control/ui/widgets/translation_control_card_divider.dart';
+import 'package:seating_generator_web/feature/translation_control/ui/widgets/translation_control_fouls_row.dart';
 import 'package:seating_generator_web/seating-generator-proto/mafia.pbenum.dart';
 import 'package:seating_generator_web/utils.dart';
 
@@ -12,8 +14,12 @@ class TranslationControlPlayerCard extends StatelessWidget {
   final String imageUrl;
   final PlayerRole role;
   final PlayerStatus status;
+  final int fouls;
+  final bool technicalFoul;
   final ValueChanged<PlayerRole> onRoleChanged;
   final ValueChanged<PlayerStatus> onStatusChanged;
+  final ValueChanged<int> onFoulsChanged;
+  final ValueChanged<bool> onTechnicalFoulChanged;
   final VoidCallback? onPlayerSwap;
   final VoidCallback? onPhotoTap;
 
@@ -24,8 +30,12 @@ class TranslationControlPlayerCard extends StatelessWidget {
     required this.imageUrl,
     required this.role,
     required this.status,
+    required this.fouls,
+    required this.technicalFoul,
     required this.onRoleChanged,
     required this.onStatusChanged,
+    required this.onFoulsChanged,
+    required this.onTechnicalFoulChanged,
     this.onPlayerSwap,
     this.onPhotoTap,
   });
@@ -95,18 +105,19 @@ class TranslationControlPlayerCard extends StatelessWidget {
                   onChanged: onStatusChanged,
                   theme: theme,
                 ),
-                Container(
-                  width: 1,
-                  height: 28,
-                  color: theme.borderColor,
-                  margin: const EdgeInsets.symmetric(horizontal: 8),
-                ),
+                const TranslationControlCardDivider(),
                 _RolePicker(
                   role: role,
                   onChanged: onRoleChanged,
                   theme: theme,
                 ),
               ],
+            ),
+            TranslationControlFoulsRow(
+              fouls: fouls,
+              technicalFoul: technicalFoul,
+              onFoulsChanged: onFoulsChanged,
+              onTechnicalFoulChanged: onTechnicalFoulChanged,
             ),
           ],
         ),

@@ -17,6 +17,22 @@ abstract class ClubTranslationRepository {
     required String key,
   });
 
+  Future<void> changeFouls({
+    required int playerIndex,
+    required int fouls,
+    required int clubId,
+    required int table,
+    required String key,
+  });
+
+  Future<void> changeTechnicalFoul({
+    required int playerIndex,
+    required bool technicalFoul,
+    required int clubId,
+    required int table,
+    required String key,
+  });
+
   Future<void> changeBroadcastPhase({
     required BroadcastPhase phase,
     required int clubId,

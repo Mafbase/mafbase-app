@@ -60,11 +60,18 @@ const _nicknames = [
 
 const _images = ['', '', '', '', '', '', '', '', '', ''];
 
+// Фолы и технические фолы на разных местах, включая выбывших игроков.
+const _fouls = [0, 1, 2, 3, 0, 2, 0, 1, 0, 0];
+
+const _technicalFouls = [false, false, true, false, false, true, false, false, false, false];
+
 const _dataState = TranslationContentState(
   roles: _roles,
   statuses: _statuses,
   images: _images,
   nicknames: _nicknames,
+  fouls: _fouls,
+  technicalFouls: _technicalFouls,
   game: 2,
   totalGames: 5,
 );
@@ -94,6 +101,8 @@ final _clubState = TranslationContentState(
   statuses: _statuses,
   images: _images,
   nicknames: _nicknames,
+  fouls: _fouls,
+  technicalFouls: _technicalFouls,
   obs: _obsConnectedObs,
   obsScenes: _savedMapping,
 );

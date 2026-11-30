@@ -16,6 +16,13 @@ abstract class ClubTranslationControlEvent with _$ClubTranslationControlEvent {
   const factory ClubTranslationControlEvent.changeStatus({required int index, required PlayerStatus status}) =
       ClubTranslationControlEventChangeStatus;
 
+  /// [fouls] — новое число фолов игрока на месте [index], от 0 до 3.
+  const factory ClubTranslationControlEvent.changeFouls({required int index, required int fouls}) =
+      ClubTranslationControlEventChangeFouls;
+
+  const factory ClubTranslationControlEvent.changeTechnicalFoul({required int index, required bool technicalFoul}) =
+      ClubTranslationControlEventChangeTechnicalFoul;
+
   const factory ClubTranslationControlEvent.changeBroadcastPhase({required BroadcastPhase phase}) =
       ClubTranslationControlEventChangeBroadcastPhase;
 

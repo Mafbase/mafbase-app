@@ -27,6 +27,8 @@ class TranslationControlBloc extends Bloc<TranslationControlEvent, TranslationCo
     on<TranslationControlEventStateReceived>(_onStateReceived);
     on<TranslationControlEventChangeRole>(_onRoleChanged);
     on<TranslationControlEventChangeStatus>(_onStatusChanged);
+    on<TranslationControlEventChangeFouls>(_onFoulsChanged);
+    on<TranslationControlEventChangeTechnicalFoul>(_onTechnicalFoulChanged);
     on<TranslationControlEventSelectGame>(_onGameSelected);
     on<TranslationControlEventChangeBroadcastPhase>(_onBroadcastPhaseChanged);
     on<TranslationControlEventChangeObsScenes>(_onObsScenesChanged);
@@ -71,6 +73,26 @@ class TranslationControlBloc extends Bloc<TranslationControlEvent, TranslationCo
     return _repository.changeStatus(
       playerIndex: event.index,
       status: event.status,
+      table: params.table,
+      tournamentId: params.tournamentId,
+      key: params.key,
+    );
+  }
+
+  Future<dynamic> _onFoulsChanged(TranslationControlEventChangeFouls event, Emitter emit) {
+    return _repository.changeFouls(
+      playerIndex: event.index,
+      fouls: event.fouls,
+      table: params.table,
+      tournamentId: params.tournamentId,
+      key: params.key,
+    );
+  }
+
+  Future<dynamic> _onTechnicalFoulChanged(TranslationControlEventChangeTechnicalFoul event, Emitter emit) {
+    return _repository.changeTechnicalFoul(
+      playerIndex: event.index,
+      technicalFoul: event.technicalFoul,
       table: params.table,
       tournamentId: params.tournamentId,
       key: params.key,
@@ -132,6 +154,8 @@ class TranslationControlBloc extends Bloc<TranslationControlEvent, TranslationCo
         statuses: content.status,
         images: content.images,
         nicknames: content.names,
+        fouls: content.fouls,
+        technicalFouls: content.technicalFouls,
         game: content.game,
         totalGames: content.totalGames,
         broadcastPhase: content.broadcastPhase,

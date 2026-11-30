@@ -685,6 +685,8 @@ class ChangeSeatingContent extends $pb.GeneratedMessage {
     BroadcastPhase? broadcastPhase,
     $core.bool? soundEnabled,
     ObsSceneMapping? obsScenes,
+    $core.int? fouls,
+    $core.bool? technicalFoul,
   }) {
     final result = create();
     if (player != null) result.player = player;
@@ -695,6 +697,8 @@ class ChangeSeatingContent extends $pb.GeneratedMessage {
     if (broadcastPhase != null) result.broadcastPhase = broadcastPhase;
     if (soundEnabled != null) result.soundEnabled = soundEnabled;
     if (obsScenes != null) result.obsScenes = obsScenes;
+    if (fouls != null) result.fouls = fouls;
+    if (technicalFoul != null) result.technicalFoul = technicalFoul;
     return result;
   }
 
@@ -723,6 +727,9 @@ class ChangeSeatingContent extends $pb.GeneratedMessage {
     ..aOB(7, _omitFieldNames ? '' : 'soundEnabled', protoName: 'soundEnabled')
     ..aOM<ObsSceneMapping>(8, _omitFieldNames ? '' : 'obsScenes',
         protoName: 'obsScenes', subBuilder: ObsSceneMapping.create)
+    ..aI(9, _omitFieldNames ? '' : 'fouls')
+    ..aOB(10, _omitFieldNames ? '' : 'technicalFoul',
+        protoName: 'technicalFoul')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -817,6 +824,24 @@ class ChangeSeatingContent extends $pb.GeneratedMessage {
   void clearObsScenes() => $_clearField(8);
   @$pb.TagNumber(8)
   ObsSceneMapping ensureObsScenes() => $_ensure(7);
+
+  @$pb.TagNumber(9)
+  $core.int get fouls => $_getIZ(8);
+  @$pb.TagNumber(9)
+  set fouls($core.int value) => $_setSignedInt32(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasFouls() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearFouls() => $_clearField(9);
+
+  @$pb.TagNumber(10)
+  $core.bool get technicalFoul => $_getBF(9);
+  @$pb.TagNumber(10)
+  set technicalFoul($core.bool value) => $_setBool(9, value);
+  @$pb.TagNumber(10)
+  $core.bool hasTechnicalFoul() => $_has(9);
+  @$pb.TagNumber(10)
+  void clearTechnicalFoul() => $_clearField(10);
 }
 
 class Club extends $pb.GeneratedMessage {
@@ -2580,6 +2605,8 @@ class SeatingContent extends $pb.GeneratedMessage {
     $core.bool? soundEnabled,
     ObsSceneMapping? obsScenes,
     ObsState? obs,
+    $core.Iterable<$core.int>? fouls,
+    $core.Iterable<$core.bool>? technicalFouls,
   }) {
     final result = create();
     if (roles != null) result.roles.addAll(roles);
@@ -2592,6 +2619,8 @@ class SeatingContent extends $pb.GeneratedMessage {
     if (soundEnabled != null) result.soundEnabled = soundEnabled;
     if (obsScenes != null) result.obsScenes = obsScenes;
     if (obs != null) result.obs = obs;
+    if (fouls != null) result.fouls.addAll(fouls);
+    if (technicalFouls != null) result.technicalFouls.addAll(technicalFouls);
     return result;
   }
 
@@ -2627,6 +2656,10 @@ class SeatingContent extends $pb.GeneratedMessage {
         protoName: 'obsScenes', subBuilder: ObsSceneMapping.create)
     ..aOM<ObsState>(10, _omitFieldNames ? '' : 'obs',
         subBuilder: ObsState.create)
+    ..p<$core.int>(11, _omitFieldNames ? '' : 'fouls', $pb.PbFieldType.K3)
+    ..p<$core.bool>(
+        12, _omitFieldNames ? '' : 'technicalFouls', $pb.PbFieldType.KB,
+        protoName: 'technicalFouls')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -2717,6 +2750,12 @@ class SeatingContent extends $pb.GeneratedMessage {
   void clearObs() => $_clearField(10);
   @$pb.TagNumber(10)
   ObsState ensureObs() => $_ensure(9);
+
+  @$pb.TagNumber(11)
+  $pb.PbList<$core.int> get fouls => $_getList(10);
+
+  @$pb.TagNumber(12)
+  $pb.PbList<$core.bool> get technicalFouls => $_getList(11);
 }
 
 class LoginByTokenEvent extends $pb.GeneratedMessage {
@@ -8973,6 +9012,8 @@ class ClubSeatingContent extends $pb.GeneratedMessage {
     $core.bool? soundEnabled,
     ObsSceneMapping? obsScenes,
     ObsState? obs,
+    $core.Iterable<$core.int>? fouls,
+    $core.Iterable<$core.bool>? technicalFouls,
   }) {
     final result = create();
     if (roles != null) result.roles.addAll(roles);
@@ -8983,6 +9024,8 @@ class ClubSeatingContent extends $pb.GeneratedMessage {
     if (soundEnabled != null) result.soundEnabled = soundEnabled;
     if (obsScenes != null) result.obsScenes = obsScenes;
     if (obs != null) result.obs = obs;
+    if (fouls != null) result.fouls.addAll(fouls);
+    if (technicalFouls != null) result.technicalFouls.addAll(technicalFouls);
     return result;
   }
 
@@ -9016,6 +9059,10 @@ class ClubSeatingContent extends $pb.GeneratedMessage {
         protoName: 'obsScenes', subBuilder: ObsSceneMapping.create)
     ..aOM<ObsState>(8, _omitFieldNames ? '' : 'obs',
         subBuilder: ObsState.create)
+    ..p<$core.int>(9, _omitFieldNames ? '' : 'fouls', $pb.PbFieldType.K3)
+    ..p<$core.bool>(
+        10, _omitFieldNames ? '' : 'technicalFouls', $pb.PbFieldType.KB,
+        protoName: 'technicalFouls')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9088,6 +9135,12 @@ class ClubSeatingContent extends $pb.GeneratedMessage {
   void clearObs() => $_clearField(8);
   @$pb.TagNumber(8)
   ObsState ensureObs() => $_ensure(7);
+
+  @$pb.TagNumber(9)
+  $pb.PbList<$core.int> get fouls => $_getList(8);
+
+  @$pb.TagNumber(10)
+  $pb.PbList<$core.bool> get technicalFouls => $_getList(9);
 }
 
 /// Запрос на изменение плашки клуба
@@ -9100,6 +9153,8 @@ class ChangeClubSeatingContent extends $pb.GeneratedMessage {
     BroadcastPhase? broadcastPhase,
     $core.bool? soundEnabled,
     ObsSceneMapping? obsScenes,
+    $core.int? fouls,
+    $core.bool? technicalFoul,
   }) {
     final result = create();
     if (player != null) result.player = player;
@@ -9109,6 +9164,8 @@ class ChangeClubSeatingContent extends $pb.GeneratedMessage {
     if (broadcastPhase != null) result.broadcastPhase = broadcastPhase;
     if (soundEnabled != null) result.soundEnabled = soundEnabled;
     if (obsScenes != null) result.obsScenes = obsScenes;
+    if (fouls != null) result.fouls = fouls;
+    if (technicalFoul != null) result.technicalFoul = technicalFoul;
     return result;
   }
 
@@ -9136,6 +9193,8 @@ class ChangeClubSeatingContent extends $pb.GeneratedMessage {
     ..aOB(6, _omitFieldNames ? '' : 'soundEnabled', protoName: 'soundEnabled')
     ..aOM<ObsSceneMapping>(7, _omitFieldNames ? '' : 'obsScenes',
         protoName: 'obsScenes', subBuilder: ObsSceneMapping.create)
+    ..aI(8, _omitFieldNames ? '' : 'fouls')
+    ..aOB(9, _omitFieldNames ? '' : 'technicalFoul', protoName: 'technicalFoul')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -9222,6 +9281,24 @@ class ChangeClubSeatingContent extends $pb.GeneratedMessage {
   void clearObsScenes() => $_clearField(7);
   @$pb.TagNumber(7)
   ObsSceneMapping ensureObsScenes() => $_ensure(6);
+
+  @$pb.TagNumber(8)
+  $core.int get fouls => $_getIZ(7);
+  @$pb.TagNumber(8)
+  set fouls($core.int value) => $_setSignedInt32(7, value);
+  @$pb.TagNumber(8)
+  $core.bool hasFouls() => $_has(7);
+  @$pb.TagNumber(8)
+  void clearFouls() => $_clearField(8);
+
+  @$pb.TagNumber(9)
+  $core.bool get technicalFoul => $_getBF(8);
+  @$pb.TagNumber(9)
+  set technicalFoul($core.bool value) => $_setBool(8, value);
+  @$pb.TagNumber(9)
+  $core.bool hasTechnicalFoul() => $_has(8);
+  @$pb.TagNumber(9)
+  void clearTechnicalFoul() => $_clearField(9);
 }
 
 /// Ответ на GET /api/club-translation-key/{id}

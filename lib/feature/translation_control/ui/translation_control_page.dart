@@ -177,6 +177,8 @@ class TranslationControlContent extends StatelessWidget {
                           imageUrl: state.images![index],
                           role: state.roles![index],
                           status: state.statuses![index],
+                          fouls: state.foulsOf(index),
+                          technicalFoul: state.hasTechnicalFoul(index),
                           onRoleChanged: (role) {
                             context.read<TranslationControlBloc>().add(
                               TranslationControlEvent.changeRole(index: index, role: role),
@@ -185,6 +187,16 @@ class TranslationControlContent extends StatelessWidget {
                           onStatusChanged: (status) {
                             context.read<TranslationControlBloc>().add(
                               TranslationControlEvent.changeStatus(index: index, status: status),
+                            );
+                          },
+                          onFoulsChanged: (fouls) {
+                            context.read<TranslationControlBloc>().add(
+                              TranslationControlEvent.changeFouls(index: index, fouls: fouls),
+                            );
+                          },
+                          onTechnicalFoulChanged: (technicalFoul) {
+                            context.read<TranslationControlBloc>().add(
+                              TranslationControlEvent.changeTechnicalFoul(index: index, technicalFoul: technicalFoul),
                             );
                           },
                         );
@@ -360,6 +372,8 @@ class _ClubTranslationControlContentState extends State<ClubTranslationControlCo
                             imageUrl: state.images![index],
                             role: state.roles![index],
                             status: state.statuses![index],
+                            fouls: state.foulsOf(index),
+                            technicalFoul: state.hasTechnicalFoul(index),
                             onRoleChanged: (role) {
                               context.read<ClubTranslationControlBloc>().add(
                                 ClubTranslationControlEvent.changeRole(index: index, role: role),
@@ -368,6 +382,19 @@ class _ClubTranslationControlContentState extends State<ClubTranslationControlCo
                             onStatusChanged: (status) {
                               context.read<ClubTranslationControlBloc>().add(
                                 ClubTranslationControlEvent.changeStatus(index: index, status: status),
+                              );
+                            },
+                            onFoulsChanged: (fouls) {
+                              context.read<ClubTranslationControlBloc>().add(
+                                ClubTranslationControlEvent.changeFouls(index: index, fouls: fouls),
+                              );
+                            },
+                            onTechnicalFoulChanged: (technicalFoul) {
+                              context.read<ClubTranslationControlBloc>().add(
+                                ClubTranslationControlEvent.changeTechnicalFoul(
+                                  index: index,
+                                  technicalFoul: technicalFoul,
+                                ),
                               );
                             },
                             onPlayerSwap: () {

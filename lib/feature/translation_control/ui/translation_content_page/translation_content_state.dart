@@ -4,6 +4,9 @@ import 'package:seating_generator_web/seating-generator-proto/mafia.pb.dart';
 
 part 'translation_content_state.freezed.dart';
 
+/// Наибольшее число фолов, которое хранится у игрока; четвёртый фол оператор отмечает статусом «Удалён».
+const maxPlayerFouls = 3;
+
 @freezed
 abstract class TranslationContentState with _$TranslationContentState {
   const TranslationContentState._();
@@ -13,6 +16,8 @@ abstract class TranslationContentState with _$TranslationContentState {
     List<PlayerStatus>? statuses,
     List<String>? images,
     List<String>? nicknames,
+    @Default(<int>[]) List<int> fouls,
+    @Default(<bool>[]) List<bool> technicalFouls,
     @Default(0) int game,
     @Default(0) int totalGames,
     @Default(BroadcastPhase.day) BroadcastPhase broadcastPhase,
@@ -28,4 +33,9 @@ extension TranslationContentStateExt on TranslationContentState {
   bool isNotEmpty() {
     return roles != null && statuses != null && images != null && nicknames != null;
   }
+
+  /// Фолы игрока на месте [index]; пока сервер не присылает фолы, список пуст и это значит «нет фолов».
+  int foulsOf(int index) => index < fouls.length ? fouls[index].clamp(0, maxPlayerFouls) : 0;
+
+  bool hasTechnicalFoul(int index) => index < technicalFouls.length && technicalFouls[index];
 }

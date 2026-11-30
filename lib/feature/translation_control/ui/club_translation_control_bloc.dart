@@ -41,6 +41,8 @@ class ClubTranslationControlBloc extends Bloc<ClubTranslationControlEvent, Trans
     on<ClubTranslationControlEventStateReceived>(_onStateReceived);
     on<ClubTranslationControlEventChangeRole>(_onChangeRole);
     on<ClubTranslationControlEventChangeStatus>(_onChangeStatus);
+    on<ClubTranslationControlEventChangeFouls>(_onChangeFouls);
+    on<ClubTranslationControlEventChangeTechnicalFoul>(_onChangeTechnicalFoul);
     on<ClubTranslationControlEventChangeBroadcastPhase>(_onChangeBroadcastPhase);
     on<ClubTranslationControlEventChangeObsScenes>(_onChangeObsScenes);
     on<ClubTranslationControlEventChangePlayer>(_onChangePlayer);
@@ -96,6 +98,8 @@ class ClubTranslationControlBloc extends Bloc<ClubTranslationControlEvent, Trans
         statuses: content.status,
         images: content.images,
         nicknames: nicknames,
+        fouls: content.fouls,
+        technicalFouls: content.technicalFouls,
         broadcastPhase: content.broadcastPhase,
         editingSlots: editingSlots,
         obsScenes: _pendingObsScenes ?? _serverObsScenes,
@@ -118,6 +122,29 @@ class ClubTranslationControlBloc extends Bloc<ClubTranslationControlEvent, Trans
     return _repository.changeStatus(
       playerIndex: event.index,
       status: event.status,
+      clubId: params.clubId,
+      table: params.table,
+      key: params.key,
+    );
+  }
+
+  Future<void> _onChangeFouls(ClubTranslationControlEventChangeFouls event, Emitter<TranslationContentState> emit) {
+    return _repository.changeFouls(
+      playerIndex: event.index,
+      fouls: event.fouls,
+      clubId: params.clubId,
+      table: params.table,
+      key: params.key,
+    );
+  }
+
+  Future<void> _onChangeTechnicalFoul(
+    ClubTranslationControlEventChangeTechnicalFoul event,
+    Emitter<TranslationContentState> emit,
+  ) {
+    return _repository.changeTechnicalFoul(
+      playerIndex: event.index,
+      technicalFoul: event.technicalFoul,
       clubId: params.clubId,
       table: params.table,
       key: params.key,
