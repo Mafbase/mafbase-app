@@ -16,7 +16,7 @@ jobs:
     env:
       GOLDEN_CI: 'true'
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.head_ref || github.ref }}
           fetch-depth: 0
