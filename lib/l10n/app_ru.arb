@@ -475,18 +475,6 @@
   "@fantasyStatusEnabledForAll": {},
   "fantasyStatusLabel": "Статус фэнтези",
   "@fantasyStatusLabel": {},
-  "seatingPlayerNotFound": "Не найден игрок с никнеймом: ",
-  "@seatingPlayerNotFound": {},
-  "seatingSelectOrCreatePlayer": "Выберите игрока из списка, либо создайте нового",
-  "@seatingSelectOrCreatePlayer": {},
-  "seatingCreatePlayer": "Создать игрока",
-  "@seatingCreatePlayer": {},
-  "seatingNicknameAlreadyExists": "Игрок с таким никнеймом уже существует. Измените никнейм или выберите игрока из списка, если это тот же человек.",
-  "@seatingNicknameAlreadyExists": {},
-  "seatingNicknameSearchFailed": "Не удалось проверить никнейм. Измените его, чтобы повторить поиск.",
-  "@seatingNicknameSearchFailed": {},
-  "seatingCurrentFsmNickname": "Текущий ФСМ никнейм выбранного игрока: ",
-  "@seatingCurrentFsmNickname": {},
   "confirm": "Подтвердить",
   "@confirm": {},
   "ok": "Ок",
@@ -2108,5 +2096,178 @@
   "checklistSetupImportGomafia": "Загрузить участников и рассадку с GoMafia",
   "@checklistSetupImportGomafia": {},
   "checklistSetupOpenChecklist": "Открыть чеклист",
-  "@checklistSetupOpenChecklist": {}
+  "@checklistSetupOpenChecklist": {},
+  "seatingWizardCaption": "Загрузка рассадки с GoMafia · игрок {current} из {total}",
+  "@seatingWizardCaption": {
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "17"
+      }
+    }
+  },
+  "seatingWizardTitle": "{nickname} — кто это?",
+  "@seatingWizardTitle": {
+    "placeholders": {
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      }
+    }
+  },
+  "seatingWizardAbout": "Этого ника с GoMafia нет в mafbase. Выберите, кто это, — когда разберём всех {total}, рассадка загрузится.",
+  "@seatingWizardAbout": {
+    "placeholders": {
+      "total": {
+        "type": "int",
+        "example": "17"
+      }
+    }
+  },
+  "seatingWizardAboutLast": "Последний ник — после ответа сразу загрузим рассадку.",
+  "@seatingWizardAboutLast": {},
+  "seatingWizardAboutSingle": "Этого ника с GoMafia нет в mafbase. Выберите, кто это, — после ответа загрузим рассадку.",
+  "@seatingWizardAboutSingle": {},
+  "seatingWizardNewPlayer": "Новый игрок",
+  "@seatingWizardNewPlayer": {},
+  "seatingWizardNewPlayerHint": "Создадим в mafbase игрока «{nickname}»",
+  "@seatingWizardNewPlayerHint": {
+    "placeholders": {
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      }
+    }
+  },
+  "seatingWizardNewPlayerTakenHint": "Ник «{nickname}» уже занят — введёте другой",
+  "@seatingWizardNewPlayerTakenHint": {
+    "placeholders": {
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      }
+    }
+  },
+  "seatingWizardCandidatesCaption": "Возможно, это один из них:",
+  "@seatingWizardCandidatesCaption": {},
+  "seatingWizardOr": "Или",
+  "@seatingWizardOr": {},
+  "seatingWizardSameNicknameHint": "Тот же ник · ник ФСМ не указан",
+  "@seatingWizardSameNicknameHint": {},
+  "seatingWizardSimilarHint": "Похожий ник · ник ФСМ не указан",
+  "@seatingWizardSimilarHint": {},
+  "seatingWizardNoFsmHint": "Ник ФСМ не указан",
+  "@seatingWizardNoFsmHint": {},
+  "seatingWizardReplaceHint": "Сейчас связан с «{fsmNickname}» на GoMafia — заменим на «{nickname}»",
+  "@seatingWizardReplaceHint": {
+    "placeholders": {
+      "fsmNickname": {
+        "type": "String",
+        "example": "lis_omsk"
+      },
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      }
+    }
+  },
+  "seatingWizardSearchLabel": "Найти в mafbase",
+  "@seatingWizardSearchLabel": {},
+  "seatingWizardSearchHint": "Нет в списке? Найдите по нику в mafbase",
+  "@seatingWizardSearchHint": {},
+  "seatingWizardSearchEmpty": "По запросу «{query}» в mafbase никого нет",
+  "@seatingWizardSearchEmpty": {
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "холмс"
+      }
+    }
+  },
+  "seatingWizardSearchFailed": "Не удалось выполнить поиск. Измените запрос, чтобы повторить.",
+  "@seatingWizardSearchFailed": {},
+  "seatingWizardKeyboardHint": "Enter — выбрать выделенный вариант · ↑ ↓ — переключить",
+  "@seatingWizardKeyboardHint": {},
+  "seatingWizardSavedHint": "Каждый ответ сохраняется сразу — можно закрыть и продолжить позже",
+  "@seatingWizardSavedHint": {},
+  "seatingWizardSavedCount": "{count, plural, one{{count} ответ сохранён} few{{count} ответа сохранены} many{{count} ответов сохранены} other{{count} ответа сохранены}}",
+  "@seatingWizardSavedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "seatingWizardCreateAll": "Всех {count} — новыми",
+  "@seatingWizardCreateAll": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "17"
+      }
+    }
+  },
+  "seatingWizardCreateRest": "Остальных {count} — новыми",
+  "@seatingWizardCreateRest": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "14"
+      }
+    }
+  },
+  "seatingFsmReplaceTitle": "Заменить ник ФСМ?",
+  "@seatingFsmReplaceTitle": {},
+  "seatingFsmReplaceAbout": "{player} уже связан с другим ником на GoMafia.",
+  "@seatingFsmReplaceAbout": {
+    "placeholders": {
+      "player": {
+        "type": "String",
+        "example": "Холмс_Тверь"
+      }
+    }
+  },
+  "seatingFsmReplacePlayerCaption": "игрок mafbase",
+  "@seatingFsmReplacePlayerCaption": {},
+  "seatingFsmReplaceCurrent": "Ник ФСМ сейчас",
+  "@seatingFsmReplaceCurrent": {},
+  "seatingFsmReplaceNew": "Станет",
+  "@seatingFsmReplaceNew": {},
+  "seatingFsmReplaceExplanation": "Заменяйте, если это один человек, сменивший ник. Если это разные люди, игры «{nickname}» запишутся на {player}, а «{fsmNickname}» при следующей загрузке снова окажется в этом списке.",
+  "@seatingFsmReplaceExplanation": {
+    "placeholders": {
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      },
+      "player": {
+        "type": "String",
+        "example": "Холмс_Тверь"
+      },
+      "fsmNickname": {
+        "type": "String",
+        "example": "lis_omsk"
+      }
+    }
+  },
+  "seatingFsmReplaceConfirm": "Заменить",
+  "@seatingFsmReplaceConfirm": {},
+  "seatingFsmReplaceCancel": "Отмена",
+  "@seatingFsmReplaceCancel": {},
+  "seatingNewNicknameTitle": "Ник нового игрока",
+  "@seatingNewNicknameTitle": {},
+  "seatingNewNicknameAbout": "В mafbase уже есть игрок «{nickname}». Введите другой ник — ник с GoMafia сохраним как ник ФСМ.",
+  "@seatingNewNicknameAbout": {
+    "placeholders": {
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      }
+    }
+  }
 }

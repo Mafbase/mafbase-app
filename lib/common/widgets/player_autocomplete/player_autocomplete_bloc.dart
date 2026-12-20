@@ -6,6 +6,8 @@ import 'package:seating_generator_web/shared/player/domain/models/player_model.d
 import 'package:seating_generator_web/shared/player/domain/players_repository.dart';
 
 class PlayerAutoCompleteBloc extends Bloc<PlayerAutoCompleteEvent, PlayerAutoCompleteState> {
+  static const searchDebounce = Duration(milliseconds: 300);
+
   final PlayersRepository? _repository;
   final List<PlayerModel>? _availablePlayers;
   int _searchGeneration = 0;
@@ -41,7 +43,7 @@ class PlayerAutoCompleteBloc extends Bloc<PlayerAutoCompleteEvent, PlayerAutoCom
       }
 
       emit(const PlayerAutoCompleteState(isLoading: true));
-      await Future<void>.delayed(const Duration(milliseconds: 300));
+      await Future<void>.delayed(searchDebounce);
       if (emit.isDone || generation != _searchGeneration) return;
 
       final searchResults = await _repository!.searchPlayers(query, limit: 5);

@@ -19,6 +19,7 @@ import 'package:seating_generator_web/shared/tournament/data/requests/set_tourna
 import 'package:seating_generator_web/shared/tournament/data/requests/take_gomafia_seating_request.dart';
 import 'package:seating_generator_web/shared/tournament/data/requests/update_settings_request.dart';
 import 'package:seating_generator_web/shared/tournament/domain/models/ci_scheme_model.dart';
+import 'package:seating_generator_web/shared/tournament/domain/models/gomafia_not_found_player_model.dart';
 import 'package:seating_generator_web/shared/game/domain/models/game_result_model.dart';
 import 'package:seating_generator_web/shared/player/domain/models/player_model.dart';
 import 'package:seating_generator_web/shared/tournament/domain/models/tournament_settings_model.dart';
@@ -146,16 +147,14 @@ class TournamentEditRepositoryImpl extends BaseRepository implements TournamentE
   }
 
   @override
-  Future<List<String>> getGomafiaSeating({
+  Future<List<GomafiaNotFoundPlayerModel>> getGomafiaSeating({
     required int tournamentId,
     required int gomafiaId,
   }) =>
       TakeGomafiaSeatingRequest(
         tournamentId: tournamentId,
         gomafiaId: gomafiaId,
-      ).execute(client).then(
-            (value) => value.notFound,
-          );
+      ).execute(client).then(GomafiaNotFoundPlayerModel.listFromProto);
 
   @override
   Future<void> setGomafiaUrl({

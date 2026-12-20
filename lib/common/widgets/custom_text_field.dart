@@ -14,7 +14,11 @@ class CustomTextField extends StatefulWidget {
   final String? label;
   final Function(String s)? onSubmit;
   final Function(String s)? onChanged;
+
+  /// Если задан, Enter не снимает фокус с поля: так ведёт себя TextField, когда обработчик передан.
+  final VoidCallback? onEditingComplete;
   final FocusNode? focusNode;
+  final bool autofocus;
   final TextInputType? textInputType;
   final TextInputAction? textInputAction;
   final bool readOnly;
@@ -40,6 +44,8 @@ class CustomTextField extends StatefulWidget {
     this.canObscure = false,
     this.validate = _validate,
     this.onChanged,
+    this.onEditingComplete,
+    this.autofocus = false,
     this.maxLines,
   });
 
@@ -82,7 +88,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
       keyboardType: widget.textInputType,
       textInputAction: widget.textInputAction,
       onFieldSubmitted: widget.onSubmit,
+      onEditingComplete: widget.onEditingComplete,
       focusNode: widget.focusNode,
+      autofocus: widget.autofocus,
       controller: widget.controller,
       obscureText: obscureText,
       maxLines: widget.maxLines ?? 1,

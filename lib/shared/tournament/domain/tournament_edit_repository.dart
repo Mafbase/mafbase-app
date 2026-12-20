@@ -1,6 +1,7 @@
 import 'dart:ui' show Rect;
 
 import 'package:seating_generator_web/shared/tournament/domain/models/ci_scheme_model.dart';
+import 'package:seating_generator_web/shared/tournament/domain/models/gomafia_not_found_player_model.dart';
 import 'package:seating_generator_web/shared/game/domain/models/game_result_model.dart';
 import 'package:seating_generator_web/shared/player/domain/models/player_model.dart';
 import 'package:seating_generator_web/shared/tournament/domain/models/tournament_settings_model.dart';
@@ -52,7 +53,8 @@ abstract class TournamentEditRepository {
     required int game,
   });
 
-  Future<List<String>> getGomafiaSeating({
+  /// Загружает рассадку с GoMafia и возвращает ники, которых нет в mafbase. Пустой список — рассадка загружена.
+  Future<List<GomafiaNotFoundPlayerModel>> getGomafiaSeating({
     required int tournamentId,
     required int gomafiaId,
   });
