@@ -43,6 +43,7 @@ class GomafiaImportWizard extends StatefulWidget {
     if (context.isMobile) {
       return showModalBottomSheet<bool>(
         context: context,
+        useRootNavigator: true,
         isScrollControlled: true,
         useSafeArea: true,
         constraints: const BoxConstraints(maxWidth: 640),

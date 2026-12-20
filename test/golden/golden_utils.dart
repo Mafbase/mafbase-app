@@ -55,6 +55,17 @@ WidgetWrapper ruAppWrapper() => (child) => MaterialApp(
       home: Material(child: child),
     );
 
+/// Как ruAppWrapper(), но без своего Navigator: корневым становится навигатор сценария, и диалоги и шторки
+/// с useRootNavigator рисуются внутри рамки устройства, а не поверх всех устройств.
+WidgetWrapper ruAppWrapperWithoutNavigator() => (child) => MaterialApp(
+      debugShowCheckedModeBanner: false,
+      theme: AppTheme.light(isMobile: false),
+      locale: const Locale('ru'),
+      localizationsDelegates: appLocalizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      builder: (_, __) => Material(child: child),
+    );
+
 /// Как themedWidget(), но мобильная тема включается по ширине устройства, как в приложении.
 Widget adaptiveThemedWidget(Widget child) => Builder(
       builder: (context) {

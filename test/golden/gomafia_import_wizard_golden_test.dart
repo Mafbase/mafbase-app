@@ -3,8 +3,6 @@ import 'package:bloc_test/bloc_test.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:golden_toolkit/golden_toolkit.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:seating_generator_web/app/localization_delegates.dart';
-import 'package:seating_generator_web/common/theme/app_theme.dart';
 import 'package:seating_generator_web/feature/seating/ui/gomafia_import_wizard/gomafia_import_wizard.dart';
 import 'package:seating_generator_web/feature/seating/ui/gomafia_import_wizard/gomafia_import_wizard_bloc.dart';
 import 'package:seating_generator_web/feature/seating/ui/gomafia_import_wizard/gomafia_import_wizard_effect.dart';
@@ -12,7 +10,6 @@ import 'package:seating_generator_web/feature/seating/ui/gomafia_import_wizard/g
 import 'package:seating_generator_web/feature/seating/ui/gomafia_import_wizard/gomafia_import_wizard_state.dart';
 import 'package:seating_generator_web/feature/seating/ui/gomafia_import_wizard/widgets/gomafia_fsm_replace_dialog.dart';
 import 'package:seating_generator_web/feature/seating/ui/gomafia_import_wizard/widgets/gomafia_import_wizard_body.dart';
-import 'package:seating_generator_web/l10n/app_localizations.dart';
 import 'package:seating_generator_web/shared/tournament/domain/models/gomafia_not_found_player_model.dart';
 
 import '../feature/seating/gomafia_import_wizard_fixtures.dart';
@@ -25,17 +22,6 @@ class _MockGomafiaImportWizardBloc extends MockBloc<GomafiaImportWizardEvent, Go
 
 /// Ещё 16 ников, чтобы счётчики были как в макете: «игрок 1 из 17».
 final _others = [for (var i = 1; i <= 16; i++) GomafiaNotFoundPlayerModel(nickname: 'Игрок $i')];
-
-/// Как ruAppWrapper(), но без своего Navigator: showDialog открывает диалог в корневом навигаторе, и корневым должен
-/// быть навигатор сценария, иначе диалог рисуется поверх всех устройств.
-WidgetWrapper _wrapperWithoutNavigator() => (child) => MaterialApp(
-      debugShowCheckedModeBanner: false,
-      theme: AppTheme.light(isMobile: false),
-      locale: const Locale('ru'),
-      localizationsDelegates: appLocalizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      builder: (_, __) => Material(child: child),
-    );
 
 /// Свой Navigator у каждого сценария держит диалог и шторку внутри рамки устройства.
 Widget _scenario(void Function(BuildContext context) open) => adaptiveThemedWidget(
@@ -86,7 +72,7 @@ Future<void> _matchGolden(
     ..overrideDevicesForAllScenarios(devices: appDevices)
     ..addScenario(widget: scenario, name: name);
 
-  await tester.pumpDeviceBuilder(builder, wrapper: _wrapperWithoutNavigator());
+  await tester.pumpDeviceBuilder(builder, wrapper: ruAppWrapperWithoutNavigator());
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));
   if (searchText != null) {

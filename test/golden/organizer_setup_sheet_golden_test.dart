@@ -18,10 +18,12 @@ Widget _sheetScenario(OrganizerSetupState state) {
   addTearDown(bloc.close);
 
   return adaptiveThemedWidget(
-    Navigator(
-      onGenerateRoute: (_) => MaterialPageRoute<void>(
-        builder: (_) => Scaffold(
-          body: _SheetOpener(open: (context) => OrganizerSetupSheet.showWithBloc(context, (_) => bloc)),
+    HeroControllerScope.none(
+      child: Navigator(
+        onGenerateRoute: (_) => MaterialPageRoute<void>(
+          builder: (_) => Scaffold(
+            body: _SheetOpener(open: (context) => OrganizerSetupSheet.showWithBloc(context, (_) => bloc)),
+          ),
         ),
       ),
     ),
@@ -53,7 +55,7 @@ Future<void> _matchGolden(WidgetTester tester, OrganizerSetupState state, String
     ..overrideDevicesForAllScenarios(devices: appDevices)
     ..addScenario(widget: _sheetScenario(state), name: name);
 
-  await tester.pumpDeviceBuilder(builder, wrapper: ruAppWrapper());
+  await tester.pumpDeviceBuilder(builder, wrapper: ruAppWrapperWithoutNavigator());
   await tester.pump();
   await tester.pump(const Duration(seconds: 1));
   await screenMatchesGolden(
