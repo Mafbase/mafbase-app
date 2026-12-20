@@ -8,7 +8,7 @@ import 'package:seating_generator_web/common/theme/my_theme.dart';
 import 'package:seating_generator_web/common/widgets/confirm_dialog.dart';
 import 'package:seating_generator_web/common/widgets/custom_button.dart';
 import 'package:seating_generator_web/common/widgets/loading_overlay.dart';
-import 'package:seating_generator_web/feature/seating/ui/seating_fix_dialog/seating_page_dialog.dart';
+import 'package:seating_generator_web/feature/seating/ui/gomafia_import_wizard/gomafia_import_wizard.dart';
 import 'package:seating_generator_web/feature/seating/ui/seating_page_bloc.dart';
 import 'package:seating_generator_web/feature/seating/ui/seating_page_effect.dart';
 import 'package:seating_generator_web/feature/seating/ui/seating_page_event.dart';
@@ -401,11 +401,7 @@ class _SeatingPageState extends CustomState<SeatingPage>
   }
 
   Future<void> _fixPlayersEffect(SeatingPageEffectFixPlayers effect) async {
-    final success = await SeatingPageDialog.show(
-          context: context,
-          players: effect.players,
-        ) ??
-        false;
+    final success = await GomafiaImportWizard.show(context, players: effect.players);
 
     if (!mounted || !success) return;
 

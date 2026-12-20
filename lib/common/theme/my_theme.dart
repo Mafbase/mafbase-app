@@ -47,6 +47,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
     required this.avatarUploadOverlayColor,
     required this.foulColor,
     required this.technicalFoulColor,
+    required this.removedTextColor,
+    required this.addedTextColor,
   });
 
   final Color background1;
@@ -94,6 +96,12 @@ class MyTheme extends ThemeExtension<MyTheme> {
   final Color avatarUploadOverlayColor;
   final Color foulColor;
   final Color technicalFoulColor;
+
+  /// Текст убираемого значения на красной плашке «было → станет».
+  final Color removedTextColor;
+
+  /// Текст нового значения на зелёной плашке «было → станет».
+  final Color addedTextColor;
 
   static MyTheme of(BuildContext context) => Theme.of(context).extension<MyTheme>()!;
 
@@ -171,6 +179,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
       avatarUploadOverlayColor: const Color(0x991A2D42),
       foulColor: const Color(0xFFF5C443),
       technicalFoulColor: const Color(0xFF81332C),
+      removedTextColor: const Color(0xFF7A2520),
+      addedTextColor: const Color(0xFF1E5A22),
     );
   }
 
@@ -240,6 +250,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
       avatarUploadOverlayColor: const Color(0xB30A1620),
       foulColor: const Color(0xFFF5C443),
       technicalFoulColor: const Color(0xFF81332C),
+      removedTextColor: const Color(0xFFF2A5A0),
+      addedTextColor: const Color(0xFFA5D6A7),
     );
   }
 
@@ -290,6 +302,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
     Color? avatarUploadOverlayColor,
     Color? foulColor,
     Color? technicalFoulColor,
+    Color? removedTextColor,
+    Color? addedTextColor,
   }) =>
       MyTheme(
         background1: background1 ?? this.background1,
@@ -337,6 +351,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
         avatarUploadOverlayColor: avatarUploadOverlayColor ?? this.avatarUploadOverlayColor,
         foulColor: foulColor ?? this.foulColor,
         technicalFoulColor: technicalFoulColor ?? this.technicalFoulColor,
+        removedTextColor: removedTextColor ?? this.removedTextColor,
+        addedTextColor: addedTextColor ?? this.addedTextColor,
       );
 
   @override
@@ -388,6 +404,8 @@ class MyTheme extends ThemeExtension<MyTheme> {
       avatarUploadOverlayColor: Color.lerp(avatarUploadOverlayColor, other.avatarUploadOverlayColor, t)!,
       foulColor: Color.lerp(foulColor, other.foulColor, t)!,
       technicalFoulColor: Color.lerp(technicalFoulColor, other.technicalFoulColor, t)!,
+      removedTextColor: Color.lerp(removedTextColor, other.removedTextColor, t)!,
+      addedTextColor: Color.lerp(addedTextColor, other.addedTextColor, t)!,
     );
   }
 }

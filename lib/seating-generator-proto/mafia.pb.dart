@@ -5285,9 +5285,11 @@ class TakeGomafiaSeatingEvent extends $pb.GeneratedMessage {
 class TakeGomafiaSeatingEventOut extends $pb.GeneratedMessage {
   factory TakeGomafiaSeatingEventOut({
     $core.Iterable<$core.String>? notFound,
+    $core.Iterable<GomafiaNotFoundPlayer>? notFoundPlayers,
   }) {
     final result = create();
     if (notFound != null) result.notFound.addAll(notFound);
+    if (notFoundPlayers != null) result.notFoundPlayers.addAll(notFoundPlayers);
     return result;
   }
 
@@ -5305,6 +5307,8 @@ class TakeGomafiaSeatingEventOut extends $pb.GeneratedMessage {
       package: const $pb.PackageName(_omitMessageNames ? '' : 'generated'),
       createEmptyInstance: create)
     ..pPS(1, _omitFieldNames ? '' : 'notFound', protoName: 'notFound')
+    ..pPM<GomafiaNotFoundPlayer>(2, _omitFieldNames ? '' : 'notFoundPlayers',
+        protoName: 'notFoundPlayers', subBuilder: GomafiaNotFoundPlayer.create)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -5330,6 +5334,141 @@ class TakeGomafiaSeatingEventOut extends $pb.GeneratedMessage {
 
   @$pb.TagNumber(1)
   $pb.PbList<$core.String> get notFound => $_getList(0);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<GomafiaNotFoundPlayer> get notFoundPlayers => $_getList(1);
+}
+
+class GomafiaNotFoundPlayer extends $pb.GeneratedMessage {
+  factory GomafiaNotFoundPlayer({
+    $core.String? nickname,
+    $core.Iterable<GomafiaPlayerCandidate>? candidates,
+  }) {
+    final result = create();
+    if (nickname != null) result.nickname = nickname;
+    if (candidates != null) result.candidates.addAll(candidates);
+    return result;
+  }
+
+  GomafiaNotFoundPlayer._();
+
+  factory GomafiaNotFoundPlayer.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory GomafiaNotFoundPlayer.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GomafiaNotFoundPlayer',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'generated'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'nickname')
+    ..pPM<GomafiaPlayerCandidate>(2, _omitFieldNames ? '' : 'candidates',
+        subBuilder: GomafiaPlayerCandidate.create)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GomafiaNotFoundPlayer clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GomafiaNotFoundPlayer copyWith(
+          void Function(GomafiaNotFoundPlayer) updates) =>
+      super.copyWith((message) => updates(message as GomafiaNotFoundPlayer))
+          as GomafiaNotFoundPlayer;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static GomafiaNotFoundPlayer create() => GomafiaNotFoundPlayer._();
+  @$core.override
+  GomafiaNotFoundPlayer createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static GomafiaNotFoundPlayer getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GomafiaNotFoundPlayer>(create);
+  static GomafiaNotFoundPlayer? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get nickname => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set nickname($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasNickname() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearNickname() => $_clearField(1);
+
+  @$pb.TagNumber(2)
+  $pb.PbList<GomafiaPlayerCandidate> get candidates => $_getList(1);
+}
+
+class GomafiaPlayerCandidate extends $pb.GeneratedMessage {
+  factory GomafiaPlayerCandidate({
+    Player? player,
+    GomafiaPlayerCandidate_Match? match,
+  }) {
+    final result = create();
+    if (player != null) result.player = player;
+    if (match != null) result.match = match;
+    return result;
+  }
+
+  GomafiaPlayerCandidate._();
+
+  factory GomafiaPlayerCandidate.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory GomafiaPlayerCandidate.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'GomafiaPlayerCandidate',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'generated'),
+      createEmptyInstance: create)
+    ..aOM<Player>(1, _omitFieldNames ? '' : 'player', subBuilder: Player.create)
+    ..aE<GomafiaPlayerCandidate_Match>(2, _omitFieldNames ? '' : 'match',
+        enumValues: GomafiaPlayerCandidate_Match.values)
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GomafiaPlayerCandidate clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  GomafiaPlayerCandidate copyWith(
+          void Function(GomafiaPlayerCandidate) updates) =>
+      super.copyWith((message) => updates(message as GomafiaPlayerCandidate))
+          as GomafiaPlayerCandidate;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static GomafiaPlayerCandidate create() => GomafiaPlayerCandidate._();
+  @$core.override
+  GomafiaPlayerCandidate createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static GomafiaPlayerCandidate getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<GomafiaPlayerCandidate>(create);
+  static GomafiaPlayerCandidate? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  Player get player => $_getN(0);
+  @$pb.TagNumber(1)
+  set player(Player value) => $_setField(1, value);
+  @$pb.TagNumber(1)
+  $core.bool hasPlayer() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearPlayer() => $_clearField(1);
+  @$pb.TagNumber(1)
+  Player ensurePlayer() => $_ensure(0);
+
+  @$pb.TagNumber(2)
+  GomafiaPlayerCandidate_Match get match => $_getN(1);
+  @$pb.TagNumber(2)
+  set match(GomafiaPlayerCandidate_Match value) => $_setField(2, value);
+  @$pb.TagNumber(2)
+  $core.bool hasMatch() => $_has(1);
+  @$pb.TagNumber(2)
+  void clearMatch() => $_clearField(2);
 }
 
 class User extends $pb.GeneratedMessage {

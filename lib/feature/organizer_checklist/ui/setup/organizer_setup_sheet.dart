@@ -44,6 +44,7 @@ class OrganizerSetupSheet extends StatelessWidget {
   ) {
     return showModalBottomSheet<OrganizerSetupResult>(
       context: context,
+      useRootNavigator: true,
       isScrollControlled: true,
       constraints: const BoxConstraints(maxWidth: 640),
       shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),

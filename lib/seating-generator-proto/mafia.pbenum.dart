@@ -412,6 +412,26 @@ class Tournament_Status extends $pb.ProtobufEnum {
   const Tournament_Status._(super.value, super.name);
 }
 
+class GomafiaPlayerCandidate_Match extends $pb.ProtobufEnum {
+  static const GomafiaPlayerCandidate_Match similar =
+      GomafiaPlayerCandidate_Match._(0, _omitEnumNames ? '' : 'similar');
+  static const GomafiaPlayerCandidate_Match sameNickname =
+      GomafiaPlayerCandidate_Match._(1, _omitEnumNames ? '' : 'sameNickname');
+
+  static const $core.List<GomafiaPlayerCandidate_Match> values =
+      <GomafiaPlayerCandidate_Match>[
+    similar,
+    sameNickname,
+  ];
+
+  static final $core.List<GomafiaPlayerCandidate_Match?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 1);
+  static GomafiaPlayerCandidate_Match? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const GomafiaPlayerCandidate_Match._(super.value, super.name);
+}
+
 class ForgotPasswordEventOut_Error extends $pb.ProtobufEnum {
   static const ForgotPasswordEventOut_Error noError =
       ForgotPasswordEventOut_Error._(0, _omitEnumNames ? '' : 'noError');

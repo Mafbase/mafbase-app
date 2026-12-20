@@ -473,18 +473,6 @@
   "@fantasyStatusEnabledForAll": {},
   "fantasyStatusLabel": "Fantasy status",
   "@fantasyStatusLabel": {},
-  "seatingPlayerNotFound": "Player with nickname not found: ",
-  "@seatingPlayerNotFound": {},
-  "seatingSelectOrCreatePlayer": "Select a player from the list or create a new one",
-  "@seatingSelectOrCreatePlayer": {},
-  "seatingCreatePlayer": "Create player",
-  "@seatingCreatePlayer": {},
-  "seatingNicknameAlreadyExists": "A player with this nickname already exists. Change the nickname or select the player from the list if they are the same person.",
-  "@seatingNicknameAlreadyExists": {},
-  "seatingNicknameSearchFailed": "Could not check the nickname. Change it to retry the search.",
-  "@seatingNicknameSearchFailed": {},
-  "seatingCurrentFsmNickname": "Current FSM nickname of selected player: ",
-  "@seatingCurrentFsmNickname": {},
   "confirm": "Confirm",
   "@confirm": {},
   "ok": "Ok",
@@ -1788,5 +1776,178 @@
   "checklistSetupImportGomafia": "Load participants and seating from GoMafia",
   "@checklistSetupImportGomafia": {},
   "checklistSetupOpenChecklist": "Open checklist",
-  "@checklistSetupOpenChecklist": {}
+  "@checklistSetupOpenChecklist": {},
+  "seatingWizardCaption": "Loading seating from GoMafia · player {current} of {total}",
+  "@seatingWizardCaption": {
+    "placeholders": {
+      "current": {
+        "type": "int",
+        "example": "1"
+      },
+      "total": {
+        "type": "int",
+        "example": "17"
+      }
+    }
+  },
+  "seatingWizardTitle": "Who is {nickname}?",
+  "@seatingWizardTitle": {
+    "placeholders": {
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      }
+    }
+  },
+  "seatingWizardAbout": "This GoMafia nickname isn't in mafbase. Choose who it is — once all {total} are sorted out, the seating will load.",
+  "@seatingWizardAbout": {
+    "placeholders": {
+      "total": {
+        "type": "int",
+        "example": "17"
+      }
+    }
+  },
+  "seatingWizardAboutLast": "Last nickname — the seating will load right after your answer.",
+  "@seatingWizardAboutLast": {},
+  "seatingWizardAboutSingle": "This GoMafia nickname isn't in mafbase. Choose who it is — the seating will load after your answer.",
+  "@seatingWizardAboutSingle": {},
+  "seatingWizardNewPlayer": "New player",
+  "@seatingWizardNewPlayer": {},
+  "seatingWizardNewPlayerHint": "We'll create player “{nickname}” in mafbase",
+  "@seatingWizardNewPlayerHint": {
+    "placeholders": {
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      }
+    }
+  },
+  "seatingWizardNewPlayerTakenHint": "Nickname “{nickname}” is taken — you'll enter another one",
+  "@seatingWizardNewPlayerTakenHint": {
+    "placeholders": {
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      }
+    }
+  },
+  "seatingWizardCandidatesCaption": "Maybe it's one of them:",
+  "@seatingWizardCandidatesCaption": {},
+  "seatingWizardOr": "Or",
+  "@seatingWizardOr": {},
+  "seatingWizardSameNicknameHint": "Same nickname · no FSM nickname",
+  "@seatingWizardSameNicknameHint": {},
+  "seatingWizardSimilarHint": "Similar nickname · no FSM nickname",
+  "@seatingWizardSimilarHint": {},
+  "seatingWizardNoFsmHint": "No FSM nickname",
+  "@seatingWizardNoFsmHint": {},
+  "seatingWizardReplaceHint": "Now linked to “{fsmNickname}” on GoMafia — we'll replace it with “{nickname}”",
+  "@seatingWizardReplaceHint": {
+    "placeholders": {
+      "fsmNickname": {
+        "type": "String",
+        "example": "lis_omsk"
+      },
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      }
+    }
+  },
+  "seatingWizardSearchLabel": "Find in mafbase",
+  "@seatingWizardSearchLabel": {},
+  "seatingWizardSearchHint": "Not listed? Search mafbase by nickname",
+  "@seatingWizardSearchHint": {},
+  "seatingWizardSearchEmpty": "No one in mafbase matches “{query}”",
+  "@seatingWizardSearchEmpty": {
+    "placeholders": {
+      "query": {
+        "type": "String",
+        "example": "холмс"
+      }
+    }
+  },
+  "seatingWizardSearchFailed": "Search failed. Change the query to try again.",
+  "@seatingWizardSearchFailed": {},
+  "seatingWizardKeyboardHint": "Enter — choose the highlighted option · ↑ ↓ — switch",
+  "@seatingWizardKeyboardHint": {},
+  "seatingWizardSavedHint": "Every answer is saved right away — you can close and continue later",
+  "@seatingWizardSavedHint": {},
+  "seatingWizardSavedCount": "{count, plural, one{{count} answer saved} other{{count} answers saved}}",
+  "@seatingWizardSavedCount": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "seatingWizardCreateAll": "All {count} as new",
+  "@seatingWizardCreateAll": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "17"
+      }
+    }
+  },
+  "seatingWizardCreateRest": "Remaining {count} as new",
+  "@seatingWizardCreateRest": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "14"
+      }
+    }
+  },
+  "seatingFsmReplaceTitle": "Replace FSM nickname?",
+  "@seatingFsmReplaceTitle": {},
+  "seatingFsmReplaceAbout": "{player} is already linked to another GoMafia nickname.",
+  "@seatingFsmReplaceAbout": {
+    "placeholders": {
+      "player": {
+        "type": "String",
+        "example": "Холмс_Тверь"
+      }
+    }
+  },
+  "seatingFsmReplacePlayerCaption": "mafbase player",
+  "@seatingFsmReplacePlayerCaption": {},
+  "seatingFsmReplaceCurrent": "Current FSM nickname",
+  "@seatingFsmReplaceCurrent": {},
+  "seatingFsmReplaceNew": "Will be",
+  "@seatingFsmReplaceNew": {},
+  "seatingFsmReplaceExplanation": "Replace if it's the same person who changed their nickname. If they are different people, the games of “{nickname}” will be recorded for {player}, and “{fsmNickname}” will show up in this list again on the next load.",
+  "@seatingFsmReplaceExplanation": {
+    "placeholders": {
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      },
+      "player": {
+        "type": "String",
+        "example": "Холмс_Тверь"
+      },
+      "fsmNickname": {
+        "type": "String",
+        "example": "lis_omsk"
+      }
+    }
+  },
+  "seatingFsmReplaceConfirm": "Replace",
+  "@seatingFsmReplaceConfirm": {},
+  "seatingFsmReplaceCancel": "Cancel",
+  "@seatingFsmReplaceCancel": {},
+  "seatingNewNicknameTitle": "New player's nickname",
+  "@seatingNewNicknameTitle": {},
+  "seatingNewNicknameAbout": "Player “{nickname}” already exists in mafbase. Enter another nickname — the GoMafia nickname will be saved as the FSM nickname.",
+  "@seatingNewNicknameAbout": {
+    "placeholders": {
+      "nickname": {
+        "type": "String",
+        "example": "Лисица"
+      }
+    }
+  }
 }

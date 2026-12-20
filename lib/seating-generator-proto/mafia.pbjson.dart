@@ -2062,6 +2062,14 @@ const TakeGomafiaSeatingEventOut$json = {
   '1': 'TakeGomafiaSeatingEventOut',
   '2': [
     {'1': 'notFound', '3': 1, '4': 3, '5': 9, '10': 'notFound'},
+    {
+      '1': 'notFoundPlayers',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.generated.GomafiaNotFoundPlayer',
+      '10': 'notFoundPlayers'
+    },
   ],
 };
 
@@ -2069,7 +2077,70 @@ const TakeGomafiaSeatingEventOut$json = {
 final $typed_data.Uint8List takeGomafiaSeatingEventOutDescriptor =
     $convert.base64Decode(
         'ChpUYWtlR29tYWZpYVNlYXRpbmdFdmVudE91dBIaCghub3RGb3VuZBgBIAMoCVIIbm90Rm91bm'
-        'Q=');
+        'QSSgoPbm90Rm91bmRQbGF5ZXJzGAIgAygLMiAuZ2VuZXJhdGVkLkdvbWFmaWFOb3RGb3VuZFBs'
+        'YXllclIPbm90Rm91bmRQbGF5ZXJz');
+
+@$core.Deprecated('Use gomafiaNotFoundPlayerDescriptor instead')
+const GomafiaNotFoundPlayer$json = {
+  '1': 'GomafiaNotFoundPlayer',
+  '2': [
+    {'1': 'nickname', '3': 1, '4': 1, '5': 9, '10': 'nickname'},
+    {
+      '1': 'candidates',
+      '3': 2,
+      '4': 3,
+      '5': 11,
+      '6': '.generated.GomafiaPlayerCandidate',
+      '10': 'candidates'
+    },
+  ],
+};
+
+/// Descriptor for `GomafiaNotFoundPlayer`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List gomafiaNotFoundPlayerDescriptor = $convert.base64Decode(
+    'ChVHb21hZmlhTm90Rm91bmRQbGF5ZXISGgoIbmlja25hbWUYASABKAlSCG5pY2tuYW1lEkEKCm'
+    'NhbmRpZGF0ZXMYAiADKAsyIS5nZW5lcmF0ZWQuR29tYWZpYVBsYXllckNhbmRpZGF0ZVIKY2Fu'
+    'ZGlkYXRlcw==');
+
+@$core.Deprecated('Use gomafiaPlayerCandidateDescriptor instead')
+const GomafiaPlayerCandidate$json = {
+  '1': 'GomafiaPlayerCandidate',
+  '2': [
+    {
+      '1': 'player',
+      '3': 1,
+      '4': 1,
+      '5': 11,
+      '6': '.generated.Player',
+      '10': 'player'
+    },
+    {
+      '1': 'match',
+      '3': 2,
+      '4': 1,
+      '5': 14,
+      '6': '.generated.GomafiaPlayerCandidate.Match',
+      '10': 'match'
+    },
+  ],
+  '4': [GomafiaPlayerCandidate_Match$json],
+};
+
+@$core.Deprecated('Use gomafiaPlayerCandidateDescriptor instead')
+const GomafiaPlayerCandidate_Match$json = {
+  '1': 'Match',
+  '2': [
+    {'1': 'similar', '2': 0},
+    {'1': 'sameNickname', '2': 1},
+  ],
+};
+
+/// Descriptor for `GomafiaPlayerCandidate`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List gomafiaPlayerCandidateDescriptor = $convert.base64Decode(
+    'ChZHb21hZmlhUGxheWVyQ2FuZGlkYXRlEikKBnBsYXllchgBIAEoCzIRLmdlbmVyYXRlZC5QbG'
+    'F5ZXJSBnBsYXllchI9CgVtYXRjaBgCIAEoDjInLmdlbmVyYXRlZC5Hb21hZmlhUGxheWVyQ2Fu'
+    'ZGlkYXRlLk1hdGNoUgVtYXRjaCImCgVNYXRjaBILCgdzaW1pbGFyEAASEAoMc2FtZU5pY2tuYW'
+    '1lEAE=');
 
 @$core.Deprecated('Use userDescriptor instead')
 const User$json = {
