@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:seating_generator_web/common/widgets/custom_button.dart';
 import 'package:seating_generator_web/utils.dart';
 
 /// Сколько ответов уже сохранено и кнопка «— новыми» для оставшихся ников.
@@ -47,28 +48,15 @@ class GomafiaImportWizardFooter extends StatelessWidget {
           ),
           if (bulkCount != null) ...[
             const SizedBox(width: 16),
-            OutlinedButton(
-              onPressed: onCreateAll,
-              style: OutlinedButton.styleFrom(
-                minimumSize: const Size(0, 44),
-                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
-                side: BorderSide(color: theme.greyColor),
-              ),
-              child: Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (isBulkCreating) ...[
-                    const SizedBox.square(dimension: 16, child: CircularProgressIndicator(strokeWidth: 2)),
-                    const SizedBox(width: 8),
-                  ],
-                  Text(
-                    answered == 0
-                        ? locale.seatingWizardCreateAll(bulkCount)
-                        : locale.seatingWizardCreateRest(bulkCount),
-                    style: theme.defaultTextStyle,
-                  ),
-                ],
-              ),
+            CustomButton(
+              text:
+                  answered == 0 ? locale.seatingWizardCreateAll(bulkCount) : locale.seatingWizardCreateRest(bulkCount),
+              minimize: true,
+              expand: false,
+              isOutlined: true,
+              isLoading: isBulkCreating,
+              disabled: onCreateAll == null,
+              onTap: () => onCreateAll?.call(),
             ),
           ],
         ],

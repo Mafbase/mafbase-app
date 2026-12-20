@@ -213,6 +213,8 @@ void main() {
     expect(find.text(_keyboardHint), findsNothing);
     expect(tester.state<EditableTextState>(_searchEditable).widget.focusNode.hasFocus, isFalse);
 
+    await tester.ensureVisible(find.text('Всех 2 — новыми'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Всех 2 — новыми'));
     await tester.pumpAndSettle();
 
