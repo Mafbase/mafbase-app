@@ -3,11 +3,12 @@ import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:protobuf/protobuf.dart';
 import 'package:seating_generator_web/app/api_host.dart';
+import 'package:seating_generator_web/core/auth/auth_session.dart';
 import 'package:seating_generator_web/core/network/base_request.dart';
 import 'package:seating_generator_web/core/network/connection_retry_interceptor.dart';
-import 'package:seating_generator_web/core/auth/data/requests/login_request.dart';
 import 'package:seating_generator_web/core/storage/credential_storage.dart';
 import 'package:seating_generator_web/core/storage/token_storage.dart';
 import 'package:seating_generator_web/seating-generator-proto/mafia.pb.dart';
@@ -15,7 +16,7 @@ import 'package:seating_generator_web/seating-generator-proto/mafia.pb.dart';
 class MyHttpClient {
   final String baseUrl;
   final TokenStorage _storage;
-  final CredentialStorage _credentialStorage;
+  late final AuthSession session;
 
   late final _client = Dio(
     BaseOptions(
@@ -30,127 +31,74 @@ class MyHttpClient {
       },
     ),
   )..interceptors.addAll([
-      LogInterceptor(requestBody: true),
-      InterceptorsWrapper(
-        onResponse: (response, handler) async {
-          if (response.statusCode != HttpStatus.unauthorized) {
-            handler.next(response);
-            return;
-          }
-
-          if (response.headers[HttpHeaders.authorizationHeader]?.isEmpty ?? true) {
-            handler.next(response);
-            return;
-          }
-
-          final options = response.requestOptions.copyWith(
-            headers: {
-              ...response.requestOptions.headers,
-            }..remove(HttpHeaders.authorizationHeader),
-          );
-
-          handler.resolve(await _fetch(options));
-        },
-      ),
+      LogInterceptor(requestHeader: false),
       ConnectionRetryInterceptor(_fetch),
     ]);
 
+  MyHttpClient(
+    this.baseUrl,
+    this._storage,
+    CredentialStorage credentialStorage, {
+    void Function()? onSessionExpired,
+    ClientType clientType = kIsWeb ? ClientType.webClient : ClientType.mobileClient,
+    HttpClientAdapter? adapter,
+    DateTime Function() now = DateTime.now,
+  }) {
+    session = AuthSession(
+      this,
+      _storage,
+      credentialStorage,
+      clientType: clientType,
+      onExpired: onSessionExpired,
+      now: now,
+    );
+    if (adapter != null) _client.httpClientAdapter = adapter;
+  }
+
+  MyHttpClient.withDefaultUrl(
+    TokenStorage storage,
+    CredentialStorage credentialStorage, {
+    void Function()? onSessionExpired,
+  }) : this('https://$apiHost', storage, credentialStorage, onSessionExpired: onSessionExpired);
+
+  MyHttpClient.autoForWeb(
+    TokenStorage storage,
+    CredentialStorage credentialStorage, {
+    void Function()? onSessionExpired,
+  }) : this(
+          '${Uri.base.scheme}://${Uri.base.host}:${Uri.base.port}',
+          storage,
+          credentialStorage,
+          onSessionExpired: onSessionExpired,
+        );
+
   Future<Response> _fetch(RequestOptions options) => _client.fetch(options);
 
-  Future<Response<T>> delete<T>(String method, dynamic data, int contentLength, {bool useRecoveryToken = true}) async {
-    final token = await _storage.authToken;
+  Future<Response<T>> get<T>(String method, {bool resendOnUnauth = true}) =>
+      _send('GET', method, resendOnUnauth: resendOnUnauth);
 
-    final response = await _client.delete<T>(
-      method,
-      data: data,
-      options: Options(
-        headers: {
-          HttpHeaders.contentLengthHeader: contentLength,
-          if (token != null && token.isNotEmpty) HttpHeaders.authorizationHeader: 'Bearer $token',
-        },
-      ),
-    );
+  Future<Response> post(String method, dynamic data, int contentLength, {bool resendOnUnauth = true}) =>
+      _sendBody('POST', method, data, contentLength, resendOnUnauth);
 
-    if (response.statusCode == HttpStatus.unauthorized) {
-      if (useRecoveryToken) {
-        final credentials = await _credentialStorage.read();
-        if (credentials != null) {
-          final authResponse = await LoginRequest(
-            LoginEvent(
-              email: credentials.login,
-              password: credentials.password,
-            ),
-          ).execute(this);
+  Future<Response> put(String method, dynamic data, int contentLength, {bool resendOnUnauth = true}) =>
+      _sendBody('PUT', method, data, contentLength, resendOnUnauth);
 
-          if (authResponse.token.isEmpty) {
-            await _storage.clear();
-            return response;
-          } else {
-            await _storage.onTokensUpdated(
-              authResponse.token,
-              authResponse.recoveryToken,
-            );
-          }
-        }
-        return delete(method, data, contentLength, useRecoveryToken: false);
-      }
-      await _storage.clear();
-      throw UnauthenticatedError();
-    }
-    _checkResponse(response);
+  Future<Response<T>> delete<T>(String method, dynamic data, int contentLength, {bool resendOnUnauth = true}) =>
+      _sendBody('DELETE', method, data, contentLength, resendOnUnauth);
 
-    return response;
-  }
+  Future<Response> putFile(String method, List<int> bytes, [String? fileName]) => _send(
+        'POST',
+        method,
+        // FormData одноразовая, повтору после 401 нужна новая.
+        body: () => FormData.fromMap({
+          'file': MultipartFile.fromBytes(bytes, filename: fileName ?? 'temp.csv'),
+        }),
+        headers: {HttpHeaders.contentTypeHeader: 'multipart/*'},
+      );
 
-  Future<Response<T>> get<T>(
-    String method, {
-    bool useRecoveryToken = true,
-  }) async {
-    final token = await _storage.authToken;
-
-    final response = await _client.get<T>(
-      method,
-      options: Options(
-        headers: {
-          if (token != null && token.isNotEmpty) HttpHeaders.authorizationHeader: 'Bearer $token',
-        },
-      ),
-    );
-
-    if (response.statusCode == HttpStatus.unauthorized) {
-      if (useRecoveryToken) {
-        final credentials = await _credentialStorage.read();
-        if (credentials != null) {
-          final authResponse = await LoginRequest(
-            LoginEvent(
-              email: credentials.login,
-              password: credentials.password,
-            ),
-          ).execute(this);
-
-          if (authResponse.token.isEmpty) {
-            await _storage.clear();
-            return response;
-          } else {
-            await _storage.onTokensUpdated(
-              authResponse.token,
-              authResponse.recoveryToken,
-            );
-          }
-        }
-        return get(method, useRecoveryToken: false);
-      }
-      await _storage.clear();
-      throw UnauthenticatedError();
-    }
-    _checkResponse(response);
-
-    return response;
-  }
-
-  /// Публичный GET без авторизации и без recovery-токена.
+  /// Публичный GET без авторизации.
   ///
-  /// В отличие от [get], НЕ запускает перелогин по сохранённым кредам и НЕ
+  /// В отличие от [get], НЕ обновляет JWT по 401 и НЕ
   /// бросает исключение на 4xx — возвращает сырой [Response], чтобы вызывающий
   /// код мог сам разнести статус-коды (например, 403 vs 404). Используется для
   /// эндпоинтов, авторизуемых одноразовым ключом из диплинка.
@@ -166,133 +114,80 @@ class MyHttpClient {
     );
   }
 
-  Future<Response> post(
+  /// POST без JWT: ответ 401 сразу становится ошибкой, сессия не обновляется.
+  Future<Response> postPublic(
     String method,
-    dynamic data,
-    int contentLength, {
-    bool useRecoveryToken = true,
+    Uint8List data, {
+    CancelToken? cancelToken,
+    Duration? timeout,
+    bool repeatable = false,
   }) async {
-    final token = await _storage.authToken;
     final response = await _client.post(
       method,
       data: data,
+      cancelToken: cancelToken,
       options: Options(
-        headers: {
-          HttpHeaders.contentLengthHeader: contentLength,
-          if (token != null && token.isNotEmpty) HttpHeaders.authorizationHeader: 'Bearer $token',
-        },
+        connectTimeout: timeout,
+        receiveTimeout: timeout,
+        extra: {ConnectionRetryInterceptor.repeatableKey: repeatable},
       ),
     );
-
-    if (response.statusCode == HttpStatus.unauthorized) {
-      if (useRecoveryToken) {
-        final credentials = await _credentialStorage.read();
-        if (credentials != null) {
-          final authResponse = await LoginRequest(
-            LoginEvent(
-              email: credentials.login,
-              password: credentials.password,
-            ),
-          ).execute(this);
-
-          if (authResponse.token.isEmpty) {
-            return response;
-          } else {
-            await _storage.onTokensUpdated(
-              authResponse.token,
-              authResponse.recoveryToken,
-            );
-          }
-        }
-
-        return post(method, data, contentLength, useRecoveryToken: false);
-      }
-      throw UnauthenticatedError('Authentication error');
-    }
-
     _checkResponse(response);
 
     return response;
   }
 
-  Future<Response> put(
+  Future<Response<T>> _sendBody<T>(
+    String httpMethod,
     String method,
     dynamic data,
-    int contentLength, {
-    bool useRecoveryToken = true,
+    int contentLength,
+    bool resendOnUnauth,
+  ) =>
+      _send(
+        httpMethod,
+        method,
+        body: () => data,
+        headers: {HttpHeaders.contentLengthHeader: contentLength},
+        resendOnUnauth: resendOnUnauth,
+      );
+
+  Future<Response<T>> _send<T>(
+    String httpMethod,
+    String method, {
+    Object? Function()? body,
+    Map<String, Object> headers = const {},
+    bool resendOnUnauth = true,
   }) async {
-    final token = await _storage.authToken;
-    final response = await _client.put(
-      method,
-      data: data,
-      options: Options(
-        headers: {
-          HttpHeaders.contentLengthHeader: contentLength,
-          if (token != null && token.isNotEmpty) HttpHeaders.authorizationHeader: 'Bearer $token',
-        },
-      ),
-    );
+    Future<Response<T>> attempt(String? token) => _client.request<T>(
+          method,
+          data: body?.call(),
+          options: Options(
+            method: httpMethod,
+            headers: {
+              ...headers,
+              if (token != null && token.isNotEmpty) HttpHeaders.authorizationHeader: 'Bearer $token',
+            },
+          ),
+        );
 
-    if (response.statusCode == HttpStatus.unauthorized) {
-      if (useRecoveryToken) {
-        final credentials = await _credentialStorage.read();
-        if (credentials != null) {
-          final authResponse = await LoginRequest(
-            LoginEvent(
-              email: credentials.login,
-              password: credentials.password,
-            ),
-          ).execute(this);
+    final token = resendOnUnauth ? await session.accessToken() : await _storage.authToken;
+    var response = await attempt(token);
 
-          if (authResponse.token.isEmpty) {
-            return response;
-          } else {
-            await _storage.onTokensUpdated(
-              authResponse.token,
-              authResponse.recoveryToken,
-            );
-          }
-        }
-
-        return put(method, data, contentLength, useRecoveryToken: false);
-      }
-      throw UnauthenticatedError('Authentication error');
+    if (response.statusCode == HttpStatus.unauthorized && resendOnUnauth) {
+      final renewedToken = await session.renew(token);
+      if (renewedToken != null) response = await attempt(renewedToken);
     }
-
     _checkResponse(response);
 
     return response;
-  }
-
-  Future<Response> putFile(
-    String method,
-    List<int> bytes, [
-    String? fileName,
-  ]) async {
-    return _client
-        .post(
-      method,
-      data: FormData.fromMap(
-        {
-          'file': MultipartFile.fromBytes(bytes, filename: fileName ?? 'temp.csv'),
-        },
-      ),
-      options: Options(
-        headers: {
-          HttpHeaders.contentTypeHeader: 'multipart/*',
-          HttpHeaders.authorizationHeader: 'Bearer ${await _storage.authToken}',
-        },
-      ),
-    )
-        .then(
-      (value) {
-        _checkResponse(value);
-        return value;
-      },
-    );
   }
 
   void _checkResponse(Response response) {
+    if (response.statusCode == HttpStatus.unauthorized) {
+      throw UnauthenticatedError();
+    }
+
     if ((response.statusCode ?? 500) >= 400) {
       throw RequestError(
         ErrorOut.fromBuffer(parseResponseData(response.data)).message,
@@ -305,11 +200,6 @@ class MyHttpClient {
       );
     }
   }
-
-  MyHttpClient.withDefaultUrl(this._storage, this._credentialStorage) : baseUrl = 'https://$apiHost';
-
-  MyHttpClient.autoForWeb(this._storage, this._credentialStorage)
-      : baseUrl = '${Uri.base.scheme}://${Uri.base.host}:${Uri.base.port}';
 }
 
 extension GeneratedExt on GeneratedMessage {

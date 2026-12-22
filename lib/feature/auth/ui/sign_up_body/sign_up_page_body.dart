@@ -31,7 +31,7 @@ class SignUpPageBody extends StatelessWidget {
         final scope = DependencyScope.of(context);
         return SignUpBloc(
           SignUpInteractor(scope.authRepository),
-          LoginInteractor(scope.authRepository, scope.storageFactory.credentialStorage, scope.authNotifier),
+          LoginInteractor(scope.authRepository, scope.authNotifier),
           SignUpPageRouterImpl(context),
         );
       },

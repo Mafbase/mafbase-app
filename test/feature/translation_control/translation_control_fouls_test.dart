@@ -23,7 +23,7 @@ class _RecordingHttpClient extends Fake implements MyHttpClient {
   final bodies = <List<int>>[];
 
   @override
-  Future<Response> post(String method, dynamic data, int contentLength, {bool useRecoveryToken = true}) async {
+  Future<Response> post(String method, dynamic data, int contentLength, {bool resendOnUnauth = true}) async {
     methods.add(method);
     bodies.add(await (data as Stream<List<int>>).expand((chunk) => chunk).toList());
     return Response(requestOptions: RequestOptions(path: method), data: <int>[]);

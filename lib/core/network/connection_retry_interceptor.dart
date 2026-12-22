@@ -10,6 +10,9 @@ class ConnectionRetryInterceptor extends Interceptor {
     List<Duration> retryDelays = const [Duration(seconds: 1), Duration(seconds: 2)],
   }) : _retryDelays = retryDelays;
 
+  /// Ключ `extra` для запросов, которые безопасно повторить, хотя они не GET.
+  static const repeatableKey = 'connectionRetryRepeatable';
+
   static const _attemptKey = 'connectionRetryAttempt';
 
   final Future<Response<dynamic>> Function(RequestOptions options) _fetch;
@@ -20,7 +23,9 @@ class ConnectionRetryInterceptor extends Interceptor {
     final options = err.requestOptions;
     final attempt = options.extra[_attemptKey] as int? ?? 0;
 
-    if (options.method.toUpperCase() != 'GET' || attempt >= _retryDelays.length || !_isConnectionDrop(err)) {
+    final repeatable = options.method.toUpperCase() == 'GET' || options.extra[repeatableKey] == true;
+
+    if (!repeatable || attempt >= _retryDelays.length || !_isConnectionDrop(err)) {
       handler.next(err);
       return;
     }

@@ -1,10 +1,8 @@
 import 'package:seating_generator_web/core/auth/data/requests/auth_request.dart';
 import 'package:seating_generator_web/core/auth/data/requests/forgot_password_request.dart';
-import 'package:seating_generator_web/core/auth/data/requests/login_request.dart';
 import 'package:seating_generator_web/core/auth/data/requests/reset_password_request.dart';
 import 'package:seating_generator_web/core/auth/data/requests/sign_up_request.dart';
 import 'package:seating_generator_web/core/auth/data/requests/verification_request.dart';
-import 'package:seating_generator_web/core/storage/token_storage.dart';
 import 'package:seating_generator_web/core/network/base_repository.dart';
 import 'package:seating_generator_web/core/auth/domain/models/login_model.dart';
 import 'package:seating_generator_web/core/auth/domain/models/password_reset_model.dart';
@@ -13,14 +11,11 @@ import 'package:seating_generator_web/core/auth/domain/auth_repository.dart';
 import 'package:seating_generator_web/seating-generator-proto/mafia.pb.dart';
 
 class AuthRepositoryImpl extends BaseRepository implements AuthRepository {
-  final TokenStorage _storage;
-
-  AuthRepositoryImpl(super.client, this._storage);
+  AuthRepositoryImpl(super.client);
 
   @override
   Future<LoginModel> login(String email, String password) async {
-    final value = await LoginRequest(LoginEvent(email: email, password: password)).execute(client);
-    await _storage.onTokensUpdated(value.token, value.recoveryToken);
+    final value = await client.session.login(email, password);
     switch (value.error) {
       case LoginEventOut_Error.invalidCredentials:
         return const LoginModel.error();
@@ -40,12 +35,14 @@ class AuthRepositoryImpl extends BaseRepository implements AuthRepository {
 
   @override
   Future<SignUpModel> signUp(String email, String password) async {
-    final value = await SignUpRequest(SignUpEvent(email: email, password: password)).execute(client);
+    final value = await SignUpRequest(
+      SignUpEvent(email: email, password: password, clientType: client.session.clientType),
+    ).execute(client);
     switch (value.error) {
       case SignUpEventOut_Error.emailExist:
         return const SignUpModel(error: ErrorEnum.emailExist);
       case SignUpEventOut_Error.noError:
-        await _storage.onTokensUpdated(value.token, value.recoveryToken);
+        await client.session.start(value.token, value.hasRefreshToken() ? value.refreshToken : null);
         return const SignUpModel();
       case SignUpEventOut_Error.weakPassword:
         return const SignUpModel(error: ErrorEnum.weakPassword);

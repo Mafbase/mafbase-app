@@ -10,9 +10,9 @@ import 'package:seating_generator_web/seating-generator-proto/mafia.pb.dart';
 ///
 /// Эндпоинт `GET /api/broadcast/credentials` НЕ требует авторизации: доступ
 /// определяется одноразовым `key` из диплинка. Поэтому, в отличие от остальных
-/// запросов проекта, здесь подавляется авто-recovery токена
+/// запросов проекта, здесь подавляется обновление JWT
 /// (`resendOnUnauth: false`) — мы НЕ хотим, чтобы 401/403 уходили в попытку
-/// перелогина по сохранённым кредам. Любой не-2xx статус должен пробрасываться
+/// обновить сессию. Любой не-2xx статус должен пробрасываться
 /// наверх как ошибка, чтобы резолвер мог показать корректный экран (403 —
 /// ссылка устарела, 404 — стол не настроен).
 ///
@@ -44,7 +44,7 @@ class GetBroadcastCredentialsRequest extends BaseRequest<BroadcastCredentialsOut
 
   @override
   Future<BroadcastCredentialsOut> execute(MyHttpClient client) async {
-    // Публичный GET без recovery-токена: статус-коды 403/404 приходят как обычный
+    // Публичный GET без JWT: статус-коды 403/404 приходят как обычный
     // ответ (validateStatus пропускает <= 500), поэтому мы можем разнести их в
     // типизированное исключение вместо общего RequestError.
     final response = await client.getPublic(method);

@@ -24,10 +24,12 @@ class LoginEvent extends $pb.GeneratedMessage {
   factory LoginEvent({
     $core.String? email,
     $core.String? password,
+    ClientType? clientType,
   }) {
     final result = create();
     if (email != null) result.email = email;
     if (password != null) result.password = password;
+    if (clientType != null) result.clientType = clientType;
     return result;
   }
 
@@ -46,6 +48,8 @@ class LoginEvent extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'email')
     ..aOS(2, _omitFieldNames ? '' : 'password')
+    ..aE<ClientType>(3, _omitFieldNames ? '' : 'clientType',
+        protoName: 'clientType', enumValues: ClientType.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -83,6 +87,15 @@ class LoginEvent extends $pb.GeneratedMessage {
   $core.bool hasPassword() => $_has(1);
   @$pb.TagNumber(2)
   void clearPassword() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  ClientType get clientType => $_getN(2);
+  @$pb.TagNumber(3)
+  set clientType(ClientType value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasClientType() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearClientType() => $_clearField(3);
 }
 
 class TableSeating extends $pb.GeneratedMessage {
@@ -503,15 +516,17 @@ class SeatingEventOut extends $pb.GeneratedMessage {
 class LoginEventOut extends $pb.GeneratedMessage {
   factory LoginEventOut({
     $core.String? token,
-    $core.String? recoveryToken,
+    @$core.Deprecated('This field is deprecated.') $core.String? recoveryToken,
     LoginEventOut_Error? error,
     $core.int? id,
+    $core.String? refreshToken,
   }) {
     final result = create();
     if (token != null) result.token = token;
     if (recoveryToken != null) result.recoveryToken = recoveryToken;
     if (error != null) result.error = error;
     if (id != null) result.id = id;
+    if (refreshToken != null) result.refreshToken = refreshToken;
     return result;
   }
 
@@ -533,6 +548,7 @@ class LoginEventOut extends $pb.GeneratedMessage {
     ..aE<LoginEventOut_Error>(3, _omitFieldNames ? '' : 'error',
         enumValues: LoginEventOut_Error.values)
     ..aI(4, _omitFieldNames ? '' : 'id')
+    ..aOS(5, _omitFieldNames ? '' : 'refreshToken', protoName: 'refreshToken')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -563,12 +579,16 @@ class LoginEventOut extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   void clearToken() => $_clearField(1);
 
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(2)
   $core.String get recoveryToken => $_getSZ(1);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(2)
   set recoveryToken($core.String value) => $_setString(1, value);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(2)
   $core.bool hasRecoveryToken() => $_has(1);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(2)
   void clearRecoveryToken() => $_clearField(2);
 
@@ -589,6 +609,15 @@ class LoginEventOut extends $pb.GeneratedMessage {
   $core.bool hasId() => $_has(3);
   @$pb.TagNumber(4)
   void clearId() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get refreshToken => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set refreshToken($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasRefreshToken() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearRefreshToken() => $_clearField(5);
 }
 
 class EditSeatingEvent extends $pb.GeneratedMessage {
@@ -2758,110 +2787,106 @@ class SeatingContent extends $pb.GeneratedMessage {
   $pb.PbList<$core.bool> get technicalFouls => $_getList(11);
 }
 
-class LoginByTokenEvent extends $pb.GeneratedMessage {
-  factory LoginByTokenEvent({
-    $core.String? token,
+class RefreshTokenEvent extends $pb.GeneratedMessage {
+  factory RefreshTokenEvent({
+    $core.String? refreshToken,
   }) {
     final result = create();
-    if (token != null) result.token = token;
+    if (refreshToken != null) result.refreshToken = refreshToken;
     return result;
   }
 
-  LoginByTokenEvent._();
+  RefreshTokenEvent._();
 
-  factory LoginByTokenEvent.fromBuffer($core.List<$core.int> data,
+  factory RefreshTokenEvent.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromBuffer(data, registry);
-  factory LoginByTokenEvent.fromJson($core.String json,
+  factory RefreshTokenEvent.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'LoginByTokenEvent',
+      _omitMessageNames ? '' : 'RefreshTokenEvent',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'generated'),
       createEmptyInstance: create)
-    ..aOS(1, _omitFieldNames ? '' : 'token')
+    ..aOS(1, _omitFieldNames ? '' : 'refreshToken', protoName: 'refreshToken')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  LoginByTokenEvent clone() => deepCopy();
+  RefreshTokenEvent clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  LoginByTokenEvent copyWith(void Function(LoginByTokenEvent) updates) =>
-      super.copyWith((message) => updates(message as LoginByTokenEvent))
-          as LoginByTokenEvent;
+  RefreshTokenEvent copyWith(void Function(RefreshTokenEvent) updates) =>
+      super.copyWith((message) => updates(message as RefreshTokenEvent))
+          as RefreshTokenEvent;
 
   @$core.override
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
-  static LoginByTokenEvent create() => LoginByTokenEvent._();
+  static RefreshTokenEvent create() => RefreshTokenEvent._();
   @$core.override
-  LoginByTokenEvent createEmptyInstance() => create();
+  RefreshTokenEvent createEmptyInstance() => create();
   @$core.pragma('dart2js:noInline')
-  static LoginByTokenEvent getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<LoginByTokenEvent>(create);
-  static LoginByTokenEvent? _defaultInstance;
+  static RefreshTokenEvent getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RefreshTokenEvent>(create);
+  static RefreshTokenEvent? _defaultInstance;
 
   @$pb.TagNumber(1)
-  $core.String get token => $_getSZ(0);
+  $core.String get refreshToken => $_getSZ(0);
   @$pb.TagNumber(1)
-  set token($core.String value) => $_setString(0, value);
+  set refreshToken($core.String value) => $_setString(0, value);
   @$pb.TagNumber(1)
-  $core.bool hasToken() => $_has(0);
+  $core.bool hasRefreshToken() => $_has(0);
   @$pb.TagNumber(1)
-  void clearToken() => $_clearField(1);
+  void clearRefreshToken() => $_clearField(1);
 }
 
-class LoginByTokenEventOut extends $pb.GeneratedMessage {
-  factory LoginByTokenEventOut({
+class RefreshTokenEventOut extends $pb.GeneratedMessage {
+  factory RefreshTokenEventOut({
     $core.String? token,
-    $core.String? recoveryToken,
-    LoginByTokenEventOut_Error? error,
+    $core.String? refreshToken,
   }) {
     final result = create();
     if (token != null) result.token = token;
-    if (recoveryToken != null) result.recoveryToken = recoveryToken;
-    if (error != null) result.error = error;
+    if (refreshToken != null) result.refreshToken = refreshToken;
     return result;
   }
 
-  LoginByTokenEventOut._();
+  RefreshTokenEventOut._();
 
-  factory LoginByTokenEventOut.fromBuffer($core.List<$core.int> data,
+  factory RefreshTokenEventOut.fromBuffer($core.List<$core.int> data,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromBuffer(data, registry);
-  factory LoginByTokenEventOut.fromJson($core.String json,
+  factory RefreshTokenEventOut.fromJson($core.String json,
           [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
       create()..mergeFromJson(json, registry);
 
   static final $pb.BuilderInfo _i = $pb.BuilderInfo(
-      _omitMessageNames ? '' : 'LoginByTokenEventOut',
+      _omitMessageNames ? '' : 'RefreshTokenEventOut',
       package: const $pb.PackageName(_omitMessageNames ? '' : 'generated'),
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'token')
-    ..aOS(2, _omitFieldNames ? '' : 'recoveryToken', protoName: 'recoveryToken')
-    ..aE<LoginByTokenEventOut_Error>(3, _omitFieldNames ? '' : 'error',
-        enumValues: LoginByTokenEventOut_Error.values)
+    ..aOS(2, _omitFieldNames ? '' : 'refreshToken', protoName: 'refreshToken')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  LoginByTokenEventOut clone() => deepCopy();
+  RefreshTokenEventOut clone() => deepCopy();
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
-  LoginByTokenEventOut copyWith(void Function(LoginByTokenEventOut) updates) =>
-      super.copyWith((message) => updates(message as LoginByTokenEventOut))
-          as LoginByTokenEventOut;
+  RefreshTokenEventOut copyWith(void Function(RefreshTokenEventOut) updates) =>
+      super.copyWith((message) => updates(message as RefreshTokenEventOut))
+          as RefreshTokenEventOut;
 
   @$core.override
   $pb.BuilderInfo get info_ => _i;
 
   @$core.pragma('dart2js:noInline')
-  static LoginByTokenEventOut create() => LoginByTokenEventOut._();
+  static RefreshTokenEventOut create() => RefreshTokenEventOut._();
   @$core.override
-  LoginByTokenEventOut createEmptyInstance() => create();
+  RefreshTokenEventOut createEmptyInstance() => create();
   @$core.pragma('dart2js:noInline')
-  static LoginByTokenEventOut getDefault() => _defaultInstance ??=
-      $pb.GeneratedMessage.$_defaultFor<LoginByTokenEventOut>(create);
-  static LoginByTokenEventOut? _defaultInstance;
+  static RefreshTokenEventOut getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<RefreshTokenEventOut>(create);
+  static RefreshTokenEventOut? _defaultInstance;
 
   @$pb.TagNumber(1)
   $core.String get token => $_getSZ(0);
@@ -2873,22 +2898,67 @@ class LoginByTokenEventOut extends $pb.GeneratedMessage {
   void clearToken() => $_clearField(1);
 
   @$pb.TagNumber(2)
-  $core.String get recoveryToken => $_getSZ(1);
+  $core.String get refreshToken => $_getSZ(1);
   @$pb.TagNumber(2)
-  set recoveryToken($core.String value) => $_setString(1, value);
+  set refreshToken($core.String value) => $_setString(1, value);
   @$pb.TagNumber(2)
-  $core.bool hasRecoveryToken() => $_has(1);
+  $core.bool hasRefreshToken() => $_has(1);
   @$pb.TagNumber(2)
-  void clearRecoveryToken() => $_clearField(2);
+  void clearRefreshToken() => $_clearField(2);
+}
 
-  @$pb.TagNumber(3)
-  LoginByTokenEventOut_Error get error => $_getN(2);
-  @$pb.TagNumber(3)
-  set error(LoginByTokenEventOut_Error value) => $_setField(3, value);
-  @$pb.TagNumber(3)
-  $core.bool hasError() => $_has(2);
-  @$pb.TagNumber(3)
-  void clearError() => $_clearField(3);
+class LogoutEvent extends $pb.GeneratedMessage {
+  factory LogoutEvent({
+    $core.String? refreshToken,
+  }) {
+    final result = create();
+    if (refreshToken != null) result.refreshToken = refreshToken;
+    return result;
+  }
+
+  LogoutEvent._();
+
+  factory LogoutEvent.fromBuffer($core.List<$core.int> data,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromBuffer(data, registry);
+  factory LogoutEvent.fromJson($core.String json,
+          [$pb.ExtensionRegistry registry = $pb.ExtensionRegistry.EMPTY]) =>
+      create()..mergeFromJson(json, registry);
+
+  static final $pb.BuilderInfo _i = $pb.BuilderInfo(
+      _omitMessageNames ? '' : 'LogoutEvent',
+      package: const $pb.PackageName(_omitMessageNames ? '' : 'generated'),
+      createEmptyInstance: create)
+    ..aOS(1, _omitFieldNames ? '' : 'refreshToken', protoName: 'refreshToken')
+    ..hasRequiredFields = false;
+
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LogoutEvent clone() => deepCopy();
+  @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
+  LogoutEvent copyWith(void Function(LogoutEvent) updates) =>
+      super.copyWith((message) => updates(message as LogoutEvent))
+          as LogoutEvent;
+
+  @$core.override
+  $pb.BuilderInfo get info_ => _i;
+
+  @$core.pragma('dart2js:noInline')
+  static LogoutEvent create() => LogoutEvent._();
+  @$core.override
+  LogoutEvent createEmptyInstance() => create();
+  @$core.pragma('dart2js:noInline')
+  static LogoutEvent getDefault() => _defaultInstance ??=
+      $pb.GeneratedMessage.$_defaultFor<LogoutEvent>(create);
+  static LogoutEvent? _defaultInstance;
+
+  @$pb.TagNumber(1)
+  $core.String get refreshToken => $_getSZ(0);
+  @$pb.TagNumber(1)
+  set refreshToken($core.String value) => $_setString(0, value);
+  @$pb.TagNumber(1)
+  $core.bool hasRefreshToken() => $_has(0);
+  @$pb.TagNumber(1)
+  void clearRefreshToken() => $_clearField(1);
 }
 
 class TournamentDescription extends $pb.GeneratedMessage {
@@ -2974,10 +3044,12 @@ class SignUpEvent extends $pb.GeneratedMessage {
   factory SignUpEvent({
     $core.String? email,
     $core.String? password,
+    ClientType? clientType,
   }) {
     final result = create();
     if (email != null) result.email = email;
     if (password != null) result.password = password;
+    if (clientType != null) result.clientType = clientType;
     return result;
   }
 
@@ -2996,6 +3068,8 @@ class SignUpEvent extends $pb.GeneratedMessage {
       createEmptyInstance: create)
     ..aOS(1, _omitFieldNames ? '' : 'email')
     ..aOS(2, _omitFieldNames ? '' : 'password')
+    ..aE<ClientType>(3, _omitFieldNames ? '' : 'clientType',
+        protoName: 'clientType', enumValues: ClientType.values)
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3034,20 +3108,31 @@ class SignUpEvent extends $pb.GeneratedMessage {
   $core.bool hasPassword() => $_has(1);
   @$pb.TagNumber(2)
   void clearPassword() => $_clearField(2);
+
+  @$pb.TagNumber(3)
+  ClientType get clientType => $_getN(2);
+  @$pb.TagNumber(3)
+  set clientType(ClientType value) => $_setField(3, value);
+  @$pb.TagNumber(3)
+  $core.bool hasClientType() => $_has(2);
+  @$pb.TagNumber(3)
+  void clearClientType() => $_clearField(3);
 }
 
 class SignUpEventOut extends $pb.GeneratedMessage {
   factory SignUpEventOut({
     $core.String? token,
-    $core.String? recoveryToken,
+    @$core.Deprecated('This field is deprecated.') $core.String? recoveryToken,
     SignUpEventOut_Error? error,
     $core.int? id,
+    $core.String? refreshToken,
   }) {
     final result = create();
     if (token != null) result.token = token;
     if (recoveryToken != null) result.recoveryToken = recoveryToken;
     if (error != null) result.error = error;
     if (id != null) result.id = id;
+    if (refreshToken != null) result.refreshToken = refreshToken;
     return result;
   }
 
@@ -3069,6 +3154,7 @@ class SignUpEventOut extends $pb.GeneratedMessage {
     ..aE<SignUpEventOut_Error>(3, _omitFieldNames ? '' : 'error',
         enumValues: SignUpEventOut_Error.values)
     ..aI(4, _omitFieldNames ? '' : 'id')
+    ..aOS(5, _omitFieldNames ? '' : 'refreshToken', protoName: 'refreshToken')
     ..hasRequiredFields = false;
 
   @$core.Deprecated('See https://github.com/google/protobuf.dart/issues/998.')
@@ -3099,12 +3185,16 @@ class SignUpEventOut extends $pb.GeneratedMessage {
   @$pb.TagNumber(1)
   void clearToken() => $_clearField(1);
 
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(2)
   $core.String get recoveryToken => $_getSZ(1);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(2)
   set recoveryToken($core.String value) => $_setString(1, value);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(2)
   $core.bool hasRecoveryToken() => $_has(1);
+  @$core.Deprecated('This field is deprecated.')
   @$pb.TagNumber(2)
   void clearRecoveryToken() => $_clearField(2);
 
@@ -3125,6 +3215,15 @@ class SignUpEventOut extends $pb.GeneratedMessage {
   $core.bool hasId() => $_has(3);
   @$pb.TagNumber(4)
   void clearId() => $_clearField(4);
+
+  @$pb.TagNumber(5)
+  $core.String get refreshToken => $_getSZ(4);
+  @$pb.TagNumber(5)
+  set refreshToken($core.String value) => $_setString(4, value);
+  @$pb.TagNumber(5)
+  $core.bool hasRefreshToken() => $_has(4);
+  @$pb.TagNumber(5)
+  void clearRefreshToken() => $_clearField(5);
 }
 
 class EmailVerificationEvent extends $pb.GeneratedMessage {

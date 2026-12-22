@@ -80,6 +80,17 @@ void main() {
     expect(adapter.calls, 1);
   });
 
+  test('POST с признаком repeatable повторяется', () async {
+    final adapter = _FakeAdapter([const SocketException('Connection reset by peer'), _ok()]);
+
+    await _dio(adapter).post<String>(
+      '/rating',
+      data: 'body',
+      options: Options(extra: {ConnectionRetryInterceptor.repeatableKey: true}),
+    );
+    expect(adapter.calls, 2);
+  });
+
   test('GET с ответом 500 не повторяется', () async {
     final adapter = _FakeAdapter([ResponseBody.fromString('error', 500), _ok()]);
 

@@ -4,6 +4,7 @@ import 'package:seating_generator_web/app/di/service_provider.dart';
 import 'package:seating_generator_web/app/di/storage_factory.dart';
 import 'package:seating_generator_web/core/network/http_client.dart';
 import 'package:seating_generator_web/core/auth/auth_notifier.dart';
+import 'package:seating_generator_web/core/auth/auth_notifier_model.dart';
 import 'package:seating_generator_web/core/auth/data/auth_repository_impl.dart';
 import 'package:seating_generator_web/core/auth/domain/auth_repository.dart';
 
@@ -36,14 +37,14 @@ class DependencyScope {
   late final MyHttpClient client = (kReleaseMode && kIsWeb ? MyHttpClient.autoForWeb : MyHttpClient.withDefaultUrl)(
     storageFactory.tokenStorage,
     storageFactory.credentialStorage,
+    onSessionExpired: () => authNotifier.value = const AuthNotifierModel.unauthorized(),
   );
 
   late final AuthNotifier authNotifier = AuthNotifier();
 
   late final ServiceProvider serviceProvider = ServiceProvider(authRepository);
 
-  AuthRepository get authRepository =>
-      resolve<AuthRepository>(() => AuthRepositoryImpl(client, storageFactory.tokenStorage));
+  AuthRepository get authRepository => resolve<AuthRepository>(() => AuthRepositoryImpl(client));
 
   void dispose() {
     serviceProvider.dispose();

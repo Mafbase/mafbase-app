@@ -1,9 +1,9 @@
+/// Почта и пароль, сохранённые прежними версиями приложения. Нужны один раз, чтобы открыть сессию без участия
+/// пользователя; новые пароли не сохраняются.
 abstract class CredentialStorage {
-  Future save(Credentials credentials);
-
   Future<Credentials?> read();
 
-  Future cleanup();
+  Future<void> cleanup();
 }
 
 class Credentials {
@@ -11,9 +11,4 @@ class Credentials {
   final String password;
 
   Credentials(this.login, this.password);
-
-  @override
-  String toString() {
-    return 'Credentials { login: $login, password: $password }';
-  }
 }

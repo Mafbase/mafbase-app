@@ -1,11 +1,13 @@
-import 'dart:async';
-
 abstract class TokenStorage {
-  FutureOr<String?> get authToken;
+  Future<String?> get authToken;
 
-  FutureOr<String?> get recoveryToken;
+  /// На вебе всегда `null`: refresh-токен лежит в HttpOnly cookie.
+  Future<String?> get refreshToken;
 
-  Future onTokensUpdated(String authToken, String recoveryToken);
+  /// Можно ли обновить JWT. На вебе это единственный признак входа, cookie из Dart не видна.
+  Future<bool> get hasSession;
 
-  FutureOr clear();
+  Future<void> save({required String authToken, String? refreshToken, required bool hasSession});
+
+  Future<void> clear();
 }
