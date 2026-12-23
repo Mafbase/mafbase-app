@@ -30,15 +30,7 @@ class CredentialSecureStorageImpl implements CredentialStorage {
   }
 
   @override
-  Future save(Credentials credentials) {
-    return Future.wait([
-      _storage.write(key: _loginKey, value: credentials.login),
-      _storage.write(key: _passwordKey, value: credentials.password),
-    ]);
-  }
-
-  @override
-  Future cleanup() {
+  Future<void> cleanup() {
     return Future.wait([
       _storage.delete(key: _loginKey),
       _storage.delete(key: _passwordKey),

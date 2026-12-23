@@ -4,19 +4,13 @@ import 'package:integration_test/integration_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:seating_generator_web/app/di/dependency_scope.dart';
 import 'package:seating_generator_web/common/widgets/custom_text_field.dart';
-import 'package:seating_generator_web/core/storage/credential_storage.dart';
 import 'package:seating_generator_web/main.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('clubs page flow', (tester) async {
     final scope = DependencyScope(isIntegrationTest: true);
-    await scope.storageFactory.credentialStorage.save(
-      Credentials(
-        'test@mail.ru',
-        'testtest',
-      ),
-    );
+    await scope.authRepository.login('test@mail.ru', 'testtest');
     await tester.pumpWidget(
       MafbaseApp(
         scope: scope,
@@ -40,12 +34,7 @@ void main() {
   });
   testWidgets('tournament add and delete player flow', (tester) async {
     final scope = DependencyScope(isIntegrationTest: true);
-    await scope.storageFactory.credentialStorage.save(
-      Credentials(
-        'test@mail.ru',
-        'testtest',
-      ),
-    );
+    await scope.authRepository.login('test@mail.ru', 'testtest');
     await tester.pumpWidget(
       MafbaseApp(
         scope: scope,

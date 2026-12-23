@@ -29,9 +29,8 @@ class LoginPageBody extends StatelessWidget {
     return BlocProvider(
       create: (context) {
         final scope = DependencyScope.of(context);
-        final storages = scope.storageFactory;
         return LoginBloc(
-          LoginInteractor(scope.authRepository, storages.credentialStorage, scope.authNotifier),
+          LoginInteractor(scope.authRepository, scope.authNotifier),
           LoginPageRouterImpl(context, nextPath),
         );
       },

@@ -34,11 +34,7 @@ class _AppShellState extends CustomState<AppShellPage> {
         ),
         BlocProvider<ProfileBloc>(
           create: (context) {
-            final logoutInteractor = LogoutInteractor(
-              scope.storageFactory.tokenStorage,
-              scope.authNotifier,
-              scope.storageFactory.credentialStorage,
-            );
+            final logoutInteractor = LogoutInteractor(scope.client.session, scope.authNotifier);
             return ProfileBloc(
               logoutInteractor,
               DeleteProfileInteractor(

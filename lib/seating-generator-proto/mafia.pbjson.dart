@@ -15,6 +15,21 @@ import 'dart:convert' as $convert;
 import 'dart:core' as $core;
 import 'dart:typed_data' as $typed_data;
 
+@$core.Deprecated('Use clientTypeDescriptor instead')
+const ClientType$json = {
+  '1': 'ClientType',
+  '2': [
+    {'1': 'unknownClient', '2': 0},
+    {'1': 'webClient', '2': 1},
+    {'1': 'mobileClient', '2': 2},
+  ],
+};
+
+/// Descriptor for `ClientType`. Decode as a `google.protobuf.EnumDescriptorProto`.
+final $typed_data.Uint8List clientTypeDescriptor = $convert.base64Decode(
+    'CgpDbGllbnRUeXBlEhEKDXVua25vd25DbGllbnQQABINCgl3ZWJDbGllbnQQARIQCgxtb2JpbG'
+    'VDbGllbnQQAg==');
+
 @$core.Deprecated('Use bestMoveDescriptor instead')
 const BestMove$json = {
   '1': 'BestMove',
@@ -205,13 +220,22 @@ const LoginEvent$json = {
   '2': [
     {'1': 'email', '3': 1, '4': 1, '5': 9, '10': 'email'},
     {'1': 'password', '3': 2, '4': 1, '5': 9, '10': 'password'},
+    {
+      '1': 'clientType',
+      '3': 3,
+      '4': 1,
+      '5': 14,
+      '6': '.generated.ClientType',
+      '10': 'clientType'
+    },
   ],
 };
 
 /// Descriptor for `LoginEvent`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List loginEventDescriptor = $convert.base64Decode(
     'CgpMb2dpbkV2ZW50EhQKBWVtYWlsGAEgASgJUgVlbWFpbBIaCghwYXNzd29yZBgCIAEoCVIIcG'
-    'Fzc3dvcmQ=');
+    'Fzc3dvcmQSNQoKY2xpZW50VHlwZRgDIAEoDjIVLmdlbmVyYXRlZC5DbGllbnRUeXBlUgpjbGll'
+    'bnRUeXBl');
 
 @$core.Deprecated('Use tableSeatingDescriptor instead')
 const TableSeating$json = {
@@ -383,7 +407,14 @@ const LoginEventOut$json = {
   '1': 'LoginEventOut',
   '2': [
     {'1': 'token', '3': 1, '4': 1, '5': 9, '10': 'token'},
-    {'1': 'recoveryToken', '3': 2, '4': 1, '5': 9, '10': 'recoveryToken'},
+    {
+      '1': 'recoveryToken',
+      '3': 2,
+      '4': 1,
+      '5': 9,
+      '8': {'3': true},
+      '10': 'recoveryToken',
+    },
     {
       '1': 'error',
       '3': 3,
@@ -393,10 +424,20 @@ const LoginEventOut$json = {
       '10': 'error'
     },
     {'1': 'id', '3': 4, '4': 1, '5': 5, '9': 0, '10': 'id', '17': true},
+    {
+      '1': 'refreshToken',
+      '3': 5,
+      '4': 1,
+      '5': 9,
+      '9': 1,
+      '10': 'refreshToken',
+      '17': true
+    },
   ],
   '4': [LoginEventOut_Error$json],
   '8': [
     {'1': '_id'},
+    {'1': '_refreshToken'},
   ],
 };
 
@@ -412,11 +453,12 @@ const LoginEventOut_Error$json = {
 
 /// Descriptor for `LoginEventOut`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List loginEventOutDescriptor = $convert.base64Decode(
-    'Cg1Mb2dpbkV2ZW50T3V0EhQKBXRva2VuGAEgASgJUgV0b2tlbhIkCg1yZWNvdmVyeVRva2VuGA'
-    'IgASgJUg1yZWNvdmVyeVRva2VuEjQKBWVycm9yGAMgASgOMh4uZ2VuZXJhdGVkLkxvZ2luRXZl'
-    'bnRPdXQuRXJyb3JSBWVycm9yEhMKAmlkGAQgASgFSABSAmlkiAEBIkIKBUVycm9yEgsKB25vRX'
-    'Jyb3IQABIUChBuZWVkVmVyaWZpY2F0aW9uEAESFgoSaW52YWxpZENyZWRlbnRpYWxzEAJCBQoD'
-    'X2lk');
+    'Cg1Mb2dpbkV2ZW50T3V0EhQKBXRva2VuGAEgASgJUgV0b2tlbhIoCg1yZWNvdmVyeVRva2VuGA'
+    'IgASgJQgIYAVINcmVjb3ZlcnlUb2tlbhI0CgVlcnJvchgDIAEoDjIeLmdlbmVyYXRlZC5Mb2dp'
+    'bkV2ZW50T3V0LkVycm9yUgVlcnJvchITCgJpZBgEIAEoBUgAUgJpZIgBARInCgxyZWZyZXNoVG'
+    '9rZW4YBSABKAlIAVIMcmVmcmVzaFRva2VuiAEBIkIKBUVycm9yEgsKB25vRXJyb3IQABIUChBu'
+    'ZWVkVmVyaWZpY2F0aW9uEAESFgoSaW52YWxpZENyZWRlbnRpYWxzEAJCBQoDX2lkQg8KDV9yZW'
+    'ZyZXNoVG9rZW4=');
 
 @$core.Deprecated('Use editSeatingEventDescriptor instead')
 const EditSeatingEvent$json = {
@@ -1156,52 +1198,78 @@ final $typed_data.Uint8List seatingContentDescriptor = $convert.base64Decode(
     'VyYXRlZC5PYnNTdGF0ZVIDb2JzEhQKBWZvdWxzGAsgAygFUgVmb3VscxImCg50ZWNobmljYWxG'
     'b3VscxgMIAMoCFIOdGVjaG5pY2FsRm91bHM=');
 
-@$core.Deprecated('Use loginByTokenEventDescriptor instead')
-const LoginByTokenEvent$json = {
-  '1': 'LoginByTokenEvent',
+@$core.Deprecated('Use refreshTokenEventDescriptor instead')
+const RefreshTokenEvent$json = {
+  '1': 'RefreshTokenEvent',
   '2': [
-    {'1': 'token', '3': 1, '4': 1, '5': 9, '10': 'token'},
-  ],
-};
-
-/// Descriptor for `LoginByTokenEvent`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List loginByTokenEventDescriptor = $convert
-    .base64Decode('ChFMb2dpbkJ5VG9rZW5FdmVudBIUCgV0b2tlbhgBIAEoCVIFdG9rZW4=');
-
-@$core.Deprecated('Use loginByTokenEventOutDescriptor instead')
-const LoginByTokenEventOut$json = {
-  '1': 'LoginByTokenEventOut',
-  '2': [
-    {'1': 'token', '3': 1, '4': 1, '5': 9, '10': 'token'},
-    {'1': 'recoveryToken', '3': 2, '4': 1, '5': 9, '10': 'recoveryToken'},
     {
-      '1': 'error',
-      '3': 3,
+      '1': 'refreshToken',
+      '3': 1,
       '4': 1,
-      '5': 14,
-      '6': '.generated.LoginByTokenEventOut.Error',
-      '10': 'error'
+      '5': 9,
+      '9': 0,
+      '10': 'refreshToken',
+      '17': true
     },
   ],
-  '4': [LoginByTokenEventOut_Error$json],
-};
-
-@$core.Deprecated('Use loginByTokenEventOutDescriptor instead')
-const LoginByTokenEventOut_Error$json = {
-  '1': 'Error',
-  '2': [
-    {'1': 'noError', '2': 0},
-    {'1': 'needVerification', '2': 1},
-    {'1': 'invalidCredentials', '2': 2},
+  '8': [
+    {'1': '_refreshToken'},
   ],
 };
 
-/// Descriptor for `LoginByTokenEventOut`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List loginByTokenEventOutDescriptor = $convert.base64Decode(
-    'ChRMb2dpbkJ5VG9rZW5FdmVudE91dBIUCgV0b2tlbhgBIAEoCVIFdG9rZW4SJAoNcmVjb3Zlcn'
-    'lUb2tlbhgCIAEoCVINcmVjb3ZlcnlUb2tlbhI7CgVlcnJvchgDIAEoDjIlLmdlbmVyYXRlZC5M'
-    'b2dpbkJ5VG9rZW5FdmVudE91dC5FcnJvclIFZXJyb3IiQgoFRXJyb3ISCwoHbm9FcnJvchAAEh'
-    'QKEG5lZWRWZXJpZmljYXRpb24QARIWChJpbnZhbGlkQ3JlZGVudGlhbHMQAg==');
+/// Descriptor for `RefreshTokenEvent`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List refreshTokenEventDescriptor = $convert.base64Decode(
+    'ChFSZWZyZXNoVG9rZW5FdmVudBInCgxyZWZyZXNoVG9rZW4YASABKAlIAFIMcmVmcmVzaFRva2'
+    'VuiAEBQg8KDV9yZWZyZXNoVG9rZW4=');
+
+@$core.Deprecated('Use refreshTokenEventOutDescriptor instead')
+const RefreshTokenEventOut$json = {
+  '1': 'RefreshTokenEventOut',
+  '2': [
+    {'1': 'token', '3': 1, '4': 1, '5': 9, '10': 'token'},
+    {
+      '1': 'refreshToken',
+      '3': 2,
+      '4': 1,
+      '5': 9,
+      '9': 0,
+      '10': 'refreshToken',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_refreshToken'},
+  ],
+};
+
+/// Descriptor for `RefreshTokenEventOut`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List refreshTokenEventOutDescriptor = $convert.base64Decode(
+    'ChRSZWZyZXNoVG9rZW5FdmVudE91dBIUCgV0b2tlbhgBIAEoCVIFdG9rZW4SJwoMcmVmcmVzaF'
+    'Rva2VuGAIgASgJSABSDHJlZnJlc2hUb2tlbogBAUIPCg1fcmVmcmVzaFRva2Vu');
+
+@$core.Deprecated('Use logoutEventDescriptor instead')
+const LogoutEvent$json = {
+  '1': 'LogoutEvent',
+  '2': [
+    {
+      '1': 'refreshToken',
+      '3': 1,
+      '4': 1,
+      '5': 9,
+      '9': 0,
+      '10': 'refreshToken',
+      '17': true
+    },
+  ],
+  '8': [
+    {'1': '_refreshToken'},
+  ],
+};
+
+/// Descriptor for `LogoutEvent`. Decode as a `google.protobuf.DescriptorProto`.
+final $typed_data.Uint8List logoutEventDescriptor = $convert.base64Decode(
+    'CgtMb2dvdXRFdmVudBInCgxyZWZyZXNoVG9rZW4YASABKAlIAFIMcmVmcmVzaFRva2VuiAEBQg'
+    '8KDV9yZWZyZXNoVG9rZW4=');
 
 @$core.Deprecated('Use tournamentDescriptionDescriptor instead')
 const TournamentDescription$json = {
@@ -1255,20 +1323,36 @@ const SignUpEvent$json = {
   '2': [
     {'1': 'email', '3': 1, '4': 1, '5': 9, '10': 'email'},
     {'1': 'password', '3': 2, '4': 1, '5': 9, '10': 'password'},
+    {
+      '1': 'clientType',
+      '3': 3,
+      '4': 1,
+      '5': 14,
+      '6': '.generated.ClientType',
+      '10': 'clientType'
+    },
   ],
 };
 
 /// Descriptor for `SignUpEvent`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List signUpEventDescriptor = $convert.base64Decode(
     'CgtTaWduVXBFdmVudBIUCgVlbWFpbBgBIAEoCVIFZW1haWwSGgoIcGFzc3dvcmQYAiABKAlSCH'
-    'Bhc3N3b3Jk');
+    'Bhc3N3b3JkEjUKCmNsaWVudFR5cGUYAyABKA4yFS5nZW5lcmF0ZWQuQ2xpZW50VHlwZVIKY2xp'
+    'ZW50VHlwZQ==');
 
 @$core.Deprecated('Use signUpEventOutDescriptor instead')
 const SignUpEventOut$json = {
   '1': 'SignUpEventOut',
   '2': [
     {'1': 'token', '3': 1, '4': 1, '5': 9, '10': 'token'},
-    {'1': 'recoveryToken', '3': 2, '4': 1, '5': 9, '10': 'recoveryToken'},
+    {
+      '1': 'recoveryToken',
+      '3': 2,
+      '4': 1,
+      '5': 9,
+      '8': {'3': true},
+      '10': 'recoveryToken',
+    },
     {
       '1': 'error',
       '3': 3,
@@ -1278,8 +1362,20 @@ const SignUpEventOut$json = {
       '10': 'error'
     },
     {'1': 'id', '3': 4, '4': 1, '5': 5, '10': 'id'},
+    {
+      '1': 'refreshToken',
+      '3': 5,
+      '4': 1,
+      '5': 9,
+      '9': 0,
+      '10': 'refreshToken',
+      '17': true
+    },
   ],
   '4': [SignUpEventOut_Error$json],
+  '8': [
+    {'1': '_refreshToken'},
+  ],
 };
 
 @$core.Deprecated('Use signUpEventOutDescriptor instead')
@@ -1295,11 +1391,12 @@ const SignUpEventOut_Error$json = {
 
 /// Descriptor for `SignUpEventOut`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List signUpEventOutDescriptor = $convert.base64Decode(
-    'Cg5TaWduVXBFdmVudE91dBIUCgV0b2tlbhgBIAEoCVIFdG9rZW4SJAoNcmVjb3ZlcnlUb2tlbh'
-    'gCIAEoCVINcmVjb3ZlcnlUb2tlbhI1CgVlcnJvchgDIAEoDjIfLmdlbmVyYXRlZC5TaWduVXBF'
-    'dmVudE91dC5FcnJvclIFZXJyb3ISDgoCaWQYBCABKAVSAmlkIkwKBUVycm9yEgsKB25vRXJyb3'
-    'IQABIOCgplbWFpbEV4aXN0EAESEAoMd2Vha1Bhc3N3b3JkEAISFAoQbmVlZFZlcmlmaWNhdGlv'
-    'bhAE');
+    'Cg5TaWduVXBFdmVudE91dBIUCgV0b2tlbhgBIAEoCVIFdG9rZW4SKAoNcmVjb3ZlcnlUb2tlbh'
+    'gCIAEoCUICGAFSDXJlY292ZXJ5VG9rZW4SNQoFZXJyb3IYAyABKA4yHy5nZW5lcmF0ZWQuU2ln'
+    'blVwRXZlbnRPdXQuRXJyb3JSBWVycm9yEg4KAmlkGAQgASgFUgJpZBInCgxyZWZyZXNoVG9rZW'
+    '4YBSABKAlIAFIMcmVmcmVzaFRva2VuiAEBIkwKBUVycm9yEgsKB25vRXJyb3IQABIOCgplbWFp'
+    'bEV4aXN0EAESEAoMd2Vha1Bhc3N3b3JkEAISFAoQbmVlZFZlcmlmaWNhdGlvbhAEQg8KDV9yZW'
+    'ZyZXNoVG9rZW4=');
 
 @$core.Deprecated('Use emailVerificationEventDescriptor instead')
 const EmailVerificationEvent$json = {

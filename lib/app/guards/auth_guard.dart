@@ -29,15 +29,15 @@ class AuthGuard extends AutoRouteGuard {
         );
 
         if (userId != null) {
-          final value = await _scope.storageFactory.credentialStorage.read();
+          final email = await _scope.client.session.email;
 
           Sentry.configureScope(
-            (p0) => p0.setUser(SentryUser(email: value?.login)),
+            (p0) => p0.setUser(SentryUser(email: email)),
           );
 
           _authNotifier.value = AuthNotifierModel.authorized(
             userId: userId,
-            hideBilling: LoginInteractor.hideBillEmails.contains(value?.login),
+            hideBilling: LoginInteractor.hideBillEmails.contains(email),
           );
         } else {
           _authNotifier.value = const AuthNotifierModel.unauthorized();

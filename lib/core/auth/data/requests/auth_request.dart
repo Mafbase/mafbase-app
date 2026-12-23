@@ -10,6 +10,9 @@ class AuthRequest extends BaseRequest<AuthEventOut> {
         );
 
   @override
+  bool get logData => false;
+
+  @override
   AuthEventOut parse(List<int> bytes) {
     return AuthEventOut.fromBuffer(bytes);
   }

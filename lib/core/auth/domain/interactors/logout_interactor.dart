@@ -1,24 +1,15 @@
 import 'package:seating_generator_web/core/auth/auth_notifier.dart';
 import 'package:seating_generator_web/core/auth/auth_notifier_model.dart';
-import 'package:seating_generator_web/core/storage/credential_storage.dart';
-import 'package:seating_generator_web/core/storage/token_storage.dart';
+import 'package:seating_generator_web/core/auth/auth_session.dart';
 import 'package:seating_generator_web/core/domain/base_interactor.dart';
 
 class LogoutInteractor extends BaseInteractor {
-  final TokenStorage _storage;
-  final CredentialStorage _credentialStorage;
+  final AuthSession _session;
   final AuthNotifier _authNotifier;
 
-  LogoutInteractor(this._storage, this._authNotifier, this._credentialStorage);
+  LogoutInteractor(this._session, this._authNotifier);
 
-  Future call() => wrap(
-        () async => Future.wait(
-          [
-            Future(_storage.clear),
-            _credentialStorage.cleanup(),
-          ],
-        ),
-      ).whenComplete(
+  Future call() => wrap(_session.end).whenComplete(
         () => _authNotifier.value = const AuthNotifierModel.unauthorized(),
       );
 

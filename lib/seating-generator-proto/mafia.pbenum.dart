@@ -14,6 +14,28 @@ import 'dart:core' as $core;
 
 import 'package:protobuf/protobuf.dart' as $pb;
 
+class ClientType extends $pb.ProtobufEnum {
+  static const ClientType unknownClient =
+      ClientType._(0, _omitEnumNames ? '' : 'unknownClient');
+  static const ClientType webClient =
+      ClientType._(1, _omitEnumNames ? '' : 'webClient');
+  static const ClientType mobileClient =
+      ClientType._(2, _omitEnumNames ? '' : 'mobileClient');
+
+  static const $core.List<ClientType> values = <ClientType>[
+    unknownClient,
+    webClient,
+    mobileClient,
+  ];
+
+  static final $core.List<ClientType?> _byValue =
+      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static ClientType? valueOf($core.int value) =>
+      value < 0 || value >= _byValue.length ? null : _byValue[value];
+
+  const ClientType._(super.value, super.name);
+}
+
 class BestMove extends $pb.ProtobufEnum {
   static const BestMove miss = BestMove._(0, _omitEnumNames ? '' : 'miss');
   static const BestMove half = BestMove._(1, _omitEnumNames ? '' : 'half');
@@ -318,30 +340,6 @@ class LoginEventOut_Error extends $pb.ProtobufEnum {
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
   const LoginEventOut_Error._(super.value, super.name);
-}
-
-class LoginByTokenEventOut_Error extends $pb.ProtobufEnum {
-  static const LoginByTokenEventOut_Error noError =
-      LoginByTokenEventOut_Error._(0, _omitEnumNames ? '' : 'noError');
-  static const LoginByTokenEventOut_Error needVerification =
-      LoginByTokenEventOut_Error._(1, _omitEnumNames ? '' : 'needVerification');
-  static const LoginByTokenEventOut_Error invalidCredentials =
-      LoginByTokenEventOut_Error._(
-          2, _omitEnumNames ? '' : 'invalidCredentials');
-
-  static const $core.List<LoginByTokenEventOut_Error> values =
-      <LoginByTokenEventOut_Error>[
-    noError,
-    needVerification,
-    invalidCredentials,
-  ];
-
-  static final $core.List<LoginByTokenEventOut_Error?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 2);
-  static LoginByTokenEventOut_Error? valueOf($core.int value) =>
-      value < 0 || value >= _byValue.length ? null : _byValue[value];
-
-  const LoginByTokenEventOut_Error._(super.value, super.name);
 }
 
 class SignUpEventOut_Error extends $pb.ProtobufEnum {

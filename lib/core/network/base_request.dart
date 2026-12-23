@@ -24,10 +24,12 @@ abstract class BaseRequest<R> {
     this.methodType,
   });
 
+  bool get logData => true;
+
   Future<R> execute(MyHttpClient client) async {
     final Response response;
     log(
-      '[base_request] Executing $method${data == null ? '' : '\nData: $data'}',
+      '[base_request] Executing $method${data == null || !logData ? '' : '\nData: $data'}',
       level: Level.INFO.value,
     );
 
@@ -37,7 +39,7 @@ abstract class BaseRequest<R> {
         method,
         Stream.fromIterable(bytes.map<List<int>>((e) => [e])),
         bytes.length,
-        useRecoveryToken: resendOnUnauth,
+        resendOnUnauth: resendOnUnauth,
       );
     } else if (methodType == Method.put) {
       final bytes = data?.writeToBuffer() ?? [];
@@ -45,18 +47,18 @@ abstract class BaseRequest<R> {
         method,
         Stream.fromIterable(bytes.map<List<int>>((e) => [e])),
         bytes.length,
-        useRecoveryToken: resendOnUnauth,
+        resendOnUnauth: resendOnUnauth,
       );
     } else {
       if (data == null && !forcePost) {
-        response = await client.get(method, useRecoveryToken: resendOnUnauth);
+        response = await client.get(method, resendOnUnauth: resendOnUnauth);
       } else {
         final bytes = data?.writeToBuffer() ?? [];
         response = await client.post(
           method,
           Stream.fromIterable(bytes.map<List<int>>((e) => [e])),
           bytes.length,
-          useRecoveryToken: resendOnUnauth,
+          resendOnUnauth: resendOnUnauth,
         );
       }
     }

@@ -30,7 +30,7 @@ class ResetPasswordPageBody extends StatelessWidget {
         final scope = DependencyScope.of(context);
         return ResetPasswordBloc(
           scope.authRepository,
-          LoginInteractor(scope.authRepository, scope.storageFactory.credentialStorage, scope.authNotifier),
+          LoginInteractor(scope.authRepository, scope.authNotifier),
           ResetPasswordPageRouterImpl(context),
           email,
         );
