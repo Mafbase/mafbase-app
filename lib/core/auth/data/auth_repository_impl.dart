@@ -66,20 +66,16 @@ class AuthRepositoryImpl extends BaseRepository implements AuthRepository {
 
   @override
   Future<ForgotPasswordModel> forgotPassword(String email) async {
-    try {
-      final value = await ForgotPasswordRequest(
-        ForgotPasswordEvent(email: email),
-      ).execute(client);
-      switch (value.error) {
-        case ForgotPasswordEventOut_Error.noError:
-          return const ForgotPasswordModel.success();
-        case ForgotPasswordEventOut_Error.emailNotFound:
-          return const ForgotPasswordModel.error();
-      }
-      return const ForgotPasswordModel.error();
-    } catch (e) {
-      return const ForgotPasswordModel.error();
+    final value = await ForgotPasswordRequest(
+      ForgotPasswordEvent(email: email),
+    ).execute(client);
+    switch (value.error) {
+      case ForgotPasswordEventOut_Error.noError:
+        return const ForgotPasswordModel.success();
+      case ForgotPasswordEventOut_Error.emailNotFound:
+        return const ForgotPasswordModel.error();
     }
+    return const ForgotPasswordModel.error();
   }
 
   @override
@@ -88,34 +84,28 @@ class AuthRepositoryImpl extends BaseRepository implements AuthRepository {
     String email,
     String newPassword,
   ) async {
-    try {
-      final value = await ResetPasswordRequest(
-        ResetPasswordEvent(
-          token: token,
-          email: email,
-          newPassword: newPassword,
-        ),
-      ).execute(client);
-      switch (value.error) {
-        case ResetPasswordEventOut_Error.noError:
-          return const ResetPasswordModel.success();
-        case ResetPasswordEventOut_Error.invalidToken:
-          return const ResetPasswordModel.error(
-            ResetPasswordError.invalidToken,
-          );
-        case ResetPasswordEventOut_Error.weakPassword:
-          return const ResetPasswordModel.error(
-            ResetPasswordError.weakPassword,
-          );
-      }
-      return const ResetPasswordModel.error(
-        ResetPasswordError.invalidToken,
-      );
-    } catch (e) {
-      return const ResetPasswordModel.error(
-        ResetPasswordError.invalidToken,
-      );
+    final value = await ResetPasswordRequest(
+      ResetPasswordEvent(
+        token: token,
+        email: email,
+        newPassword: newPassword,
+      ),
+    ).execute(client);
+    switch (value.error) {
+      case ResetPasswordEventOut_Error.noError:
+        return const ResetPasswordModel.success();
+      case ResetPasswordEventOut_Error.invalidToken:
+        return const ResetPasswordModel.error(
+          ResetPasswordError.invalidToken,
+        );
+      case ResetPasswordEventOut_Error.weakPassword:
+        return const ResetPasswordModel.error(
+          ResetPasswordError.weakPassword,
+        );
     }
+    return const ResetPasswordModel.error(
+      ResetPasswordError.invalidToken,
+    );
   }
 
   @override
