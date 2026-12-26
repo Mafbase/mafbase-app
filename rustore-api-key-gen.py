@@ -156,15 +156,16 @@ def upload_aab(package_name, version_number, api_key, aab_file_path):
         print(f"Ошибка при загрузке AAB файла: {response.status_code} {response.text}")
 
 def main():
-    if len(sys.argv) < 5:
-        print("Обязательные параметры: keyId, privateKey, packageName, pathToAabFile")
-        print("Пример: python3 rustore_uploader.py 354751 <PRIVATE_KEY> ru.mafbase.app path/to/app-release.aab")
+    if len(sys.argv) != 4:
+        print("Обязательные параметры: keyId, packageName, pathToAabFile")
+        print("Пример: python3 rustore-api-key-gen.py <KEY_ID> ru.mafbase.app path/to/app-release.aab")
         sys.exit(1)
 
-    key_id = sys.argv[1]
-    private_key_content = sys.argv[2]
-    package_name = sys.argv[3]
-    aab_file_path = sys.argv[4]
+    key_id, package_name, aab_file_path = sys.argv[1:]
+    private_key_content = os.environ.get('RUSTORE_PRIVATE_KEY')
+    if not private_key_content:
+        print("Ошибка: переменная окружения RUSTORE_PRIVATE_KEY не установлена")
+        sys.exit(1)
 
     signature_data = generate_signature(key_id, private_key_content)
     api_token = request_api_token(signature_data)

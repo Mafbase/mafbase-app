@@ -7,6 +7,7 @@ on:
 
 jobs:
   stage:
+    if: github.event.pull_request.head.repo.full_name == github.repository
     uses: Mafbase/Mafbase-workflows/.github/workflows/reusable-stage-deploy.yml@main
     with:
       image_name: seating-generator-web
