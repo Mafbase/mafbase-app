@@ -162,6 +162,5 @@ sentry:
   project: flutter
   org: sergey-anisov
   upload_debug_symbols: true
-  auth_token: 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
   upload_source_maps: true
   upload_sources: true
