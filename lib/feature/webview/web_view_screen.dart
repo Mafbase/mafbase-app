@@ -2,19 +2,18 @@ import 'package:auto_route/auto_route.dart';
 import 'package:flutter_inappwebview/flutter_inappwebview.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:seating_generator_web/app/api_host.dart';
+import 'package:seating_generator_web/app/fresh_stack_navigation.dart';
 import 'package:seating_generator_web/common/theme/my_theme.dart';
+import 'package:seating_generator_web/feature/webview/web_view_url.dart';
 import 'package:url_launcher/url_launcher_string.dart';
 
+/// Без [url], например по прямой ссылке, открывает главную.
 @RoutePage()
 class WebViewScreen extends StatefulWidget {
   final String title;
-  final String url;
+  final String? url;
 
-  const WebViewScreen({
-    super.key,
-    @QueryParam('title') this.title = '',
-    @QueryParam('url') this.url = '',
-  });
+  const WebViewScreen({super.key, this.title = '', this.url});
 
   @override
   State<WebViewScreen> createState() => _WebViewScreenState();
@@ -25,7 +24,19 @@ class _WebViewScreenState extends State<WebViewScreen> {
   bool loading = true;
   bool firstPageLoaded = false;
 
+  late final Uri? _uri = parseWebViewUrl(widget.url);
+
   double? get progressValue => progress == 0 ? null : progress;
+
+  @override
+  void initState() {
+    super.initState();
+    if (_uri == null) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) context.router.navigatePathWithFreshStack('/');
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) => Scaffold(
@@ -34,46 +45,45 @@ class _WebViewScreenState extends State<WebViewScreen> {
         ),
         body: Stack(
           children: [
-            InAppWebView(
-              initialUrlRequest: URLRequest(
-                url: WebUri.uri(Uri.parse(widget.url)),
-              ),
-              onProgressChanged: (controller, progress) {
-                setState(() {
-                  this.progress = progress / 100;
-                });
-              },
-              onLoadStop: (controller, uri) {
-                setState(() {
-                  loading = false;
-                  firstPageLoaded = true;
-                });
-              },
-              onLoadStart: (controller, uri) {
-                setState(() {
-                  loading = true;
-                  progress = 0;
-                });
-              },
-              shouldOverrideUrlLoading: (controller, action) async {
-                final url = action.request.url;
-                if (url != null && url.host == apiHost) {
-                  context.router
-                    ..removeLast()
-                    ..navigatePath(url.hasFragment ? url.fragment : '${url.path}?${url.query}');
-                  return NavigationActionPolicy.CANCEL;
-                }
+            if (_uri case final uri?)
+              InAppWebView(
+                initialUrlRequest: URLRequest(url: WebUri.uri(uri)),
+                onProgressChanged: (controller, progress) {
+                  setState(() {
+                    this.progress = progress / 100;
+                  });
+                },
+                onLoadStop: (controller, uri) {
+                  setState(() {
+                    loading = false;
+                    firstPageLoaded = true;
+                  });
+                },
+                onLoadStart: (controller, uri) {
+                  setState(() {
+                    loading = true;
+                    progress = 0;
+                  });
+                },
+                shouldOverrideUrlLoading: (controller, action) async {
+                  final url = action.request.url;
+                  if (url != null && url.host == apiHost) {
+                    context.router
+                      ..removeLast()
+                      ..navigatePath(url.hasFragment ? url.fragment : '${url.path}?${url.query}');
+                    return NavigationActionPolicy.CANCEL;
+                  }
 
-                if (!const {'http', 'https'}.contains(url?.scheme)) {
-                  launchUrlString(
-                    url.toString(),
-                    mode: LaunchMode.externalApplication,
-                  );
-                  return NavigationActionPolicy.CANCEL;
-                }
-                return NavigationActionPolicy.ALLOW;
-              },
-            ),
+                  if (!const {'http', 'https'}.contains(url?.scheme)) {
+                    launchUrlString(
+                      url.toString(),
+                      mode: LaunchMode.externalApplication,
+                    );
+                    return NavigationActionPolicy.CANCEL;
+                  }
+                  return NavigationActionPolicy.ALLOW;
+                },
+              ),
             if (!firstPageLoaded)
               Positioned.fill(
                 child: ColoredBox(
