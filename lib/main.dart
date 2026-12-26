@@ -17,6 +17,7 @@ import 'package:seating_generator_web/app/router.dart';
 import 'package:seating_generator_web/common/theme/app_theme.dart';
 import 'package:seating_generator_web/common/widgets/route_loading_placeholder.dart';
 import 'package:seating_generator_web/common/widgets/side_status_bar_adapter.dart';
+import 'package:seating_generator_web/core/monitoring/sentry_sanitizer.dart';
 import 'package:seating_generator_web/firebase_options.dart';
 import 'package:seating_generator_web/l10n/app_localizations.dart';
 import 'package:seating_generator_web/utils.dart';
@@ -40,6 +41,9 @@ void main() async {
           (options) {
             options.dsn = sentryUrl;
             options.tracesSampleRate = 1.0;
+            options.beforeSend = sanitizeSentryEvent;
+            options.beforeSendTransaction = sanitizeSentryEvent;
+            options.beforeBreadcrumb = sanitizeSentryBreadcrumb;
           },
           appRunner: _startApp,
         );
