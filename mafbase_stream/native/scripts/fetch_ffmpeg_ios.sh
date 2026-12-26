@@ -5,11 +5,12 @@
 #
 # Источник: https://artifactory.mafbase.ru/ffmpeg/ffmpeg-ios.tar.gz
 # Версия одна — каждый запуск берёт текущую. Целостность проверяется по
-# SHA256SUMS в том же бакете.
+# ffmpeg.sha256 рядом со скриптом.
 #
 # Если нужно пересобрать FFmpeg из ffmpeg-kit (после апгрейда версии или
 # смены опций сборки) — запускайте rebuild_ffmpeg_ios.sh, потом
-# upload_ffmpeg.sh для заливки нового архива в artifactory.
+# upload_ffmpeg.sh для заливки нового архива в artifactory и обновите
+# ffmpeg.sha256.
 
 set -euo pipefail
 
@@ -19,6 +20,7 @@ OUT_DIR="${ROOT_DIR}/ios/Frameworks/ffmpeg"
 
 ARTIFACTORY_URL="${MS_ARTIFACTORY_URL:-https://artifactory.mafbase.ru/ffmpeg}"
 ARCHIVE="ffmpeg-ios.tar.gz"
+CHECKSUMS="${SCRIPT_DIR}/ffmpeg.sha256"
 
 # Guard идемпотентности: если все 5 xcframework-ов уже распакованы, пропускаем
 # скачивание. Нужно, потому что prepare_command в podspec запускается при каждом
@@ -39,12 +41,11 @@ trap 'rm -rf "${WORK_DIR}"' EXIT
 
 echo "[fetch_ffmpeg_ios] качаю ${ARTIFACTORY_URL}/${ARCHIVE}"
 curl -fsSL --retry 3 -o "${WORK_DIR}/${ARCHIVE}" "${ARTIFACTORY_URL}/${ARCHIVE}"
-curl -fsSL --retry 3 -o "${WORK_DIR}/SHA256SUMS"  "${ARTIFACTORY_URL}/SHA256SUMS"
 
 echo "[fetch_ffmpeg_ios] проверяю SHA256"
-EXPECTED="$(awk -v f="${ARCHIVE}" '$2==f {print $1}' "${WORK_DIR}/SHA256SUMS")"
+EXPECTED="$(awk -v f="${ARCHIVE}" '$2==f {print $1}' "${CHECKSUMS}")"
 if [ -z "${EXPECTED}" ]; then
-    echo "[fetch_ffmpeg_ios] нет ${ARCHIVE} в SHA256SUMS" >&2
+    echo "[fetch_ffmpeg_ios] нет ${ARCHIVE} в ${CHECKSUMS}" >&2
     exit 1
 fi
 ACTUAL="$(shasum -a 256 "${WORK_DIR}/${ARCHIVE}" | awk '{print $1}')"
