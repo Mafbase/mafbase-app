@@ -6,11 +6,22 @@ import 'package:seating_generator_web/app/di/dependency_scope.dart';
 import 'package:seating_generator_web/common/widgets/custom_text_field.dart';
 import 'package:seating_generator_web/main.dart';
 
+const _testEmail = String.fromEnvironment('TEST_EMAIL');
+const _testPassword = String.fromEnvironment('TEST_PASSWORD');
+
+({String email, String password}) _testAccount() {
+  if (_testEmail.isEmpty || _testPassword.isEmpty) {
+    fail('Не задан тестовый аккаунт: передайте --dart-define=TEST_EMAIL=... и --dart-define=TEST_PASSWORD=...');
+  }
+  return (email: _testEmail, password: _testPassword);
+}
+
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
   testWidgets('clubs page flow', (tester) async {
+    final account = _testAccount();
     final scope = DependencyScope(isIntegrationTest: true);
-    await scope.authRepository.login('test@mail.ru', 'testtest');
+    await scope.authRepository.login(account.email, account.password);
     await tester.pumpWidget(
       MafbaseApp(
         scope: scope,
@@ -33,8 +44,9 @@ void main() {
     await tester.pumpAndSettle();
   });
   testWidgets('tournament add and delete player flow', (tester) async {
+    final account = _testAccount();
     final scope = DependencyScope(isIntegrationTest: true);
-    await scope.authRepository.login('test@mail.ru', 'testtest');
+    await scope.authRepository.login(account.email, account.password);
     await tester.pumpWidget(
       MafbaseApp(
         scope: scope,
@@ -91,6 +103,7 @@ void main() {
 }
 
 Future loginFlow(WidgetTester tester) async {
+  final account = _testAccount();
   await tester.pumpWidget(
     MafbaseApp(
       initLocation: '/login',
@@ -105,9 +118,9 @@ Future loginFlow(WidgetTester tester) async {
   expect(loginField, findsOneWidget);
   expect(passwordField, findsOneWidget);
   await tester.pump(const Duration(seconds: 1));
-  await tester.enterText(loginField, 'test@mail.ru');
+  await tester.enterText(loginField, account.email);
   await tester.pump(const Duration(seconds: 1));
-  await tester.enterText(passwordField, 'testtest');
+  await tester.enterText(passwordField, account.password);
   await tester.pump(const Duration(seconds: 1));
   final button = find.text('Войти');
   expect(button, findsOneWidget);

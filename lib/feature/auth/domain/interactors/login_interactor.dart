@@ -26,7 +26,7 @@ class LoginInteractor extends BaseInteractor {
         if (model is Success) {
           Sentry.configureScope(
             (p0) => p0.setUser(
-              SentryUser(username: email),
+              SentryUser(id: model.userId.toString()),
             ),
           );
 

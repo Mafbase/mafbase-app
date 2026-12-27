@@ -24,3 +24,16 @@ fvm flutter run --dart-define=API_HOST=stage.mafbase.ru
 ```
 
 Тот же флаг работает с `fvm flutter build`. Хост используют HTTP-клиент, сокеты рассадки и перехват возврата с оплаты в WebView. Веб-релиз берёт хост из адреса страницы и `API_HOST` не учитывает.
+
+## Интеграционные тесты
+
+Тестам нужен аккаунт, его почта и пароль передаются при запуске. Без `API_HOST` тесты пойдут на `mafbase.ru`:
+
+```
+fvm flutter drive \
+  --driver=test_driver/integration_test.dart \
+  --target=integration_test/app_test.dart \
+  --dart-define=API_HOST=stage.mafbase.ru \
+  --dart-define=TEST_EMAIL="$TEST_EMAIL" \
+  --dart-define=TEST_PASSWORD="$TEST_PASSWORD"
+```

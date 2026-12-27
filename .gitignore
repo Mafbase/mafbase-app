@@ -58,3 +58,5 @@ test/golden/**/failures
 *.gr.dart
 *.freezed.dart
 lib/l10n/*.dart
+
+.claude/memory/

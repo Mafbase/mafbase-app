@@ -32,7 +32,7 @@ class AuthGuard extends AutoRouteGuard {
           final email = await _scope.client.session.email;
 
           Sentry.configureScope(
-            (p0) => p0.setUser(SentryUser(email: email)),
+            (p0) => p0.setUser(SentryUser(id: userId.toString())),
           );
 
           _authNotifier.value = AuthNotifierModel.authorized(

@@ -5,7 +5,7 @@
 #   * include/libav*/, include/...   → android/src/main/cpp/third_party/ffmpeg/include/
 #
 # Источник: https://artifactory.mafbase.ru/ffmpeg/ffmpeg-android.tar.gz
-# Целостность проверяется по SHA256SUMS.
+# Целостность проверяется по ffmpeg.sha256 рядом со скриптом.
 
 set -euo pipefail
 
@@ -17,6 +17,7 @@ INCLUDE_DIR="${ANDROID_MAIN}/cpp/third_party/ffmpeg/include"
 
 ARTIFACTORY_URL="${MS_ARTIFACTORY_URL:-https://artifactory.mafbase.ru/ffmpeg}"
 ARCHIVE="ffmpeg-android.tar.gz"
+CHECKSUMS="${SCRIPT_DIR}/ffmpeg.sha256"
 
 # Guard идемпотентности: если критичные артефакты уже на месте (рантайм .so и
 # заголовок), пропускаем скачивание. Это позволяет вызывать fetch перед каждой
@@ -34,12 +35,11 @@ trap 'rm -rf "${WORK_DIR}"' EXIT
 
 echo "[fetch_ffmpeg_android] качаю ${ARTIFACTORY_URL}/${ARCHIVE}"
 curl -fsSL --retry 3 -o "${WORK_DIR}/${ARCHIVE}" "${ARTIFACTORY_URL}/${ARCHIVE}"
-curl -fsSL --retry 3 -o "${WORK_DIR}/SHA256SUMS"  "${ARTIFACTORY_URL}/SHA256SUMS"
 
 echo "[fetch_ffmpeg_android] проверяю SHA256"
-EXPECTED="$(awk -v f="${ARCHIVE}" '$2==f {print $1}' "${WORK_DIR}/SHA256SUMS")"
+EXPECTED="$(awk -v f="${ARCHIVE}" '$2==f {print $1}' "${CHECKSUMS}")"
 if [ -z "${EXPECTED}" ]; then
-    echo "[fetch_ffmpeg_android] нет ${ARCHIVE} в SHA256SUMS" >&2
+    echo "[fetch_ffmpeg_android] нет ${ARCHIVE} в ${CHECKSUMS}" >&2
     exit 1
 fi
 ACTUAL="$(shasum -a 256 "${WORK_DIR}/${ARCHIVE}" | awk '{print $1}')"
