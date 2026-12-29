@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:seating_generator_web/app/di/dependency_scope.dart';
@@ -82,6 +81,7 @@ class _SignUpPageContentState extends CustomState<_SignUpPageContent> {
             child: Stack(
               children: [
                 AutofillGroup(
+                  onDisposeAction: AutofillContextAction.cancel,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 20,
@@ -208,6 +208,7 @@ class _SignUpPageContentState extends CustomState<_SignUpPageContent> {
             child: Stack(
               children: [
                 AutofillGroup(
+                  onDisposeAction: AutofillContextAction.cancel,
                   child: Padding(
                     padding: const EdgeInsets.all(40),
                     child: Column(
@@ -323,7 +324,6 @@ class _SignUpPageContentState extends CustomState<_SignUpPageContent> {
         setRepeatError = true;
       });
     } else {
-      TextInput.finishAutofillContext();
       context.read<SignUpBloc>().add(
             SignUpEvents.signUpButtonTapped(
               email: _emailController.text,

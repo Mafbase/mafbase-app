@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:seating_generator_web/app/router.dart';
 import 'package:seating_generator_web/common/bloc_extension.dart';
@@ -41,6 +42,7 @@ class ResetPasswordBloc extends Bloc<ResetPasswordEvents, ResetPasswordState> {
 
       await resetResult.when(
         success: () async {
+          TextInput.finishAutofillContext();
           // После успешного сброса пароля автоматически входим в аккаунт
           final loginResult = await _loginInteractor.run(
             event.email,
@@ -69,6 +71,7 @@ class ResetPasswordBloc extends Bloc<ResetPasswordEvents, ResetPasswordState> {
     BackButtonTapped event,
     Emitter<ResetPasswordState> emit,
   ) async {
+    TextInput.finishAutofillContext(shouldSave: false);
     router.openLoginPage();
   }
 }
