@@ -1,7 +1,6 @@
 import 'package:auto_route/auto_route.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/gestures.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:seating_generator_web/app/di/dependency_scope.dart';
@@ -77,6 +76,7 @@ class _LoginPageContentState extends CustomState<_LoginPageContent> {
               child: Container(
                 key: const Key('loginBox'),
                 child: AutofillGroup(
+                  onDisposeAction: AutofillContextAction.cancel,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 20,
@@ -240,6 +240,7 @@ class _LoginPageContentState extends CustomState<_LoginPageContent> {
               child: Container(
                 key: const Key('loginBox'),
                 child: AutofillGroup(
+                  onDisposeAction: AutofillContextAction.cancel,
                   child: Padding(
                     padding: const EdgeInsets.all(40),
                     child: Column(
@@ -386,7 +387,6 @@ class _LoginPageContentState extends CustomState<_LoginPageContent> {
 
   void _onSubmit() {
     if (_formKey.currentState?.validate() == true) {
-      TextInput.finishAutofillContext();
       context.read<LoginBloc>().add(
             LoginEvent.loginButtonTapped(
               email: _emailController.text,

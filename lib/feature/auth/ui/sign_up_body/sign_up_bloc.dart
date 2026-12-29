@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:seating_generator_web/app/router.dart';
 import 'package:seating_generator_web/common/bloc_extension.dart';
@@ -36,6 +37,7 @@ class SignUpBloc extends Bloc<SignUpEvents, SignUpState> {
       switch (result.error) {
         case ErrorEnum.needVerification:
           emit(state.copyWith(isLoading: false));
+          TextInput.finishAutofillContext();
           router.openVerificationPage(result.id!);
           break;
         case ErrorEnum.emailExist:
@@ -47,6 +49,7 @@ class SignUpBloc extends Bloc<SignUpEvents, SignUpState> {
           emit(state.copyWith(isLoading: false, weakPassword: true));
           break;
         default:
+          TextInput.finishAutofillContext();
           // После успешной регистрации автоматически входим в аккаунт
           final loginResult = await _loginInteractor.run(
             event.email,
@@ -72,6 +75,7 @@ class SignUpBloc extends Bloc<SignUpEvents, SignUpState> {
     BackButtonTapped event,
     Emitter<SignUpState> emit,
   ) async {
+    TextInput.finishAutofillContext(shouldSave: false);
     router.openLoginPage();
   }
 }

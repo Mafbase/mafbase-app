@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:auto_route/auto_route.dart';
+import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:seating_generator_web/app/router.dart';
 import 'package:seating_generator_web/common/bloc_extension.dart';
@@ -28,6 +29,8 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     Emitter<LoginState> emit,
   ) async {
     emit(LoginState(hasError: false, isLoading: true));
+    // Поля следующего экрана попадут в тот же контекст автозаполнения: неверный пароль не должен сохраниться с ними.
+    TextInput.finishAutofillContext(shouldSave: false);
     router.openForgotPasswordPage();
     emit(LoginState(hasError: false));
   }
@@ -36,6 +39,7 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
     SignUpButtonTapped event,
     Emitter<LoginState> emit,
   ) async {
+    TextInput.finishAutofillContext(shouldSave: false);
     router.openSignUpPage();
   }
 
@@ -50,9 +54,11 @@ class LoginBloc extends Bloc<LoginEvent, LoginState> {
         event.password,
       );
       if (result is Success) {
+        TextInput.finishAutofillContext();
         router.openMainPage();
         emit(LoginState(hasError: false));
       } else if (result is NeedVerification) {
+        TextInput.finishAutofillContext();
         router.openVerificationPage(result.id);
         emit(LoginState(hasError: false));
       } else {

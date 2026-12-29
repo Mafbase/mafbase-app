@@ -1,5 +1,4 @@
 import 'package:auto_route/auto_route.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:seating_generator_web/app/di/dependency_scope.dart';
@@ -75,6 +74,7 @@ class _ResetPasswordPageContentState extends CustomState<_ResetPasswordPageConte
             child: Stack(
               children: [
                 AutofillGroup(
+                  onDisposeAction: AutofillContextAction.cancel,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
                     child: Form(
@@ -169,6 +169,7 @@ class _ResetPasswordPageContentState extends CustomState<_ResetPasswordPageConte
             child: Stack(
               children: [
                 AutofillGroup(
+                  onDisposeAction: AutofillContextAction.cancel,
                   child: Padding(
                     padding: const EdgeInsets.all(40),
                     child: Form(
@@ -258,7 +259,6 @@ class _ResetPasswordPageContentState extends CustomState<_ResetPasswordPageConte
     }
 
     if (_formKey.currentState?.validate() == true) {
-      TextInput.finishAutofillContext();
       final bloc = context.read<ResetPasswordBloc>();
       bloc.add(
         ResetPasswordEvents.submit(
