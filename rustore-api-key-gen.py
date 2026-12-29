@@ -92,7 +92,7 @@ def get_draft_version(package_name, api_key):
     response = requests.get(url, headers=headers)
 
     if response.status_code == 200:
-        versions = response.json().get('body', [])
+        versions = response.json().get('body', {}).get('content', [])
         for version in versions:
             if version.get('versionStatus') == 'DRAFT':
                 return version.get('versionId')
@@ -154,6 +154,7 @@ def upload_aab(package_name, version_number, api_key, aab_file_path):
         print(f"AAB файл успешно загружен. {response.text}")
     else:
         print(f"Ошибка при загрузке AAB файла: {response.status_code} {response.text}")
+        sys.exit(1)
 
 def main():
     if len(sys.argv) != 4:
