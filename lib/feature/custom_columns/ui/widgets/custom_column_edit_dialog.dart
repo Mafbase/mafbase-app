@@ -106,7 +106,9 @@ class _CustomColumnEditDialogState extends State<CustomColumnEditDialog> {
 
   void _insertVariable(String variable) {
     final text = _formulaController.text;
-    final selection = _formulaController.selection;
+    final currentSelection = _formulaController.selection;
+    // Пока в поле не ставили курсор, выделение равно -1: вставляем в конец формулы.
+    final selection = currentSelection.isValid ? currentSelection : TextSelection.collapsed(offset: text.length);
     final newText = text.replaceRange(
       selection.start,
       selection.end,
